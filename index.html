@@ -1,2217 +1,264 @@
 <!DOCTYPE html>
-<html lang="zh-CN" class="scroll-smooth">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tamayo eSIM (tamayo.com) — 全球 190+ 国家/地区高速旅行流量卡</title>
-  <meta name="description" content="Tamayo.com 全球旅行 eSIM 官方商店。无需更换实体 SIM 卡，扫码即刻接入全球 190+ 国家/地区 5G/4G 原生高速网络。" />
-
-  <!-- Google Fonts: Plus Jakarta Sans & Noto Sans SC -->
+  <title>Tamayo eSIM — Launching Soon</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', '"Noto Sans SC"', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans SC"', '"Noto Sans Hebrew"', 'system-ui', 'sans-serif'],
           },
           colors: {
-            navy: {
-              800: '#1E293B',
-              900: '#0F172A',
-              950: '#090D16',
-            },
-            tealbrand: {
-              50: '#F0FDFA',
-              100: '#CCFBF1',
-              500: '#14B8A6',
-              600: '#0D9488',
-              700: '#0F766E',
-            },
-            cyanbrand: {
-              500: '#06B6D4',
-              600: '#0891B2',
-            }
-          },
-          boxShadow: {
-            'soft': '0 10px 30px -10px rgba(15, 23, 42, 0.08)',
-            'card': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
-            'glow': '0 10px 25px -5px rgba(13, 148, 136, 0.28)',
+            navy: { 900: '#0F172A', 800: '#1E293B' },
+            teal: { 500: '#14B8A6', 600: '#0D9488' }
           }
         }
       }
     };
   </script>
-
-  <style>
-    /* Subtle architectural dot pattern for Hero background */
-    .bg-hero-grid {
-      background-color: #F8FAFC;
-      background-image:
-        radial-gradient(circle at 80% 15%, rgba(6, 182, 212, 0.12) 0%, transparent 45%),
-        radial-gradient(circle at 15% 25%, rgba(13, 148, 136, 0.10) 0%, transparent 40%),
-        radial-gradient(#CBD5E1 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 24px 24px;
-    }
-
-    /* Custom scrollbar for smooth drawer/modal scrolling */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #F1F5F9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94A3B8;
-    }
-
-    /* Keyframe animation for toast & modal entrance */
-    @keyframes fadeSlideUp {
-      from {
-        opacity: 0;
-        transform: translateY(12px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-    .animate-modal {
-      animation: fadeSlideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-  </style>
 </head>
+<body class="min-h-screen bg-slate-950 text-white flex flex-col justify-between relative overflow-x-hidden selection:bg-teal-500 selection:text-white">
+  <!-- 背景装饰光晕 -->
+  <div class="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[680px] h-[420px] rounded-full bg-teal-500/15 blur-[120px]"></div>
 
-<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-teal-600 selection:text-white overflow-x-hidden">
-
-  <!-- ===================================================================== -->
-  <!-- 1. STICKY GLASSMORPHISM HEADER                                        -->
-  <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 w-full bg-white/85 backdrop-blur-md border-b border-slate-200/80 transition-all">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
-      
-      <!-- Brand Logo (tamayo.com) -->
-      <a href="#" class="flex items-center gap-2.5 group shrink-0">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navy-900 via-slate-800 to-teal-700 flex items-center justify-center text-white shadow-md group-hover:shadow-glow transition-all">
-          <!-- Custom Geometric Signal + Globe SVG -->
-          <svg class="w-6 h-6 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M3.6 9h16.8M3.6 15h16.8" stroke-linecap="round" />
-            <path d="M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18" stroke-linecap="round" />
-          </svg>
+  <!-- 顶部导航栏 -->
+  <header class="relative z-20 max-w-5xl w-full mx-auto px-6 py-6 flex items-center justify-between">
+    <div class="flex items-center gap-3" dir="ltr">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-cyan-500 flex items-center justify-center shadow-lg shadow-teal-500/20">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-xl font-bold tracking-tight">Tamayo</span>
+          <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md bg-teal-500/15 text-teal-300 border border-teal-500/30">eSIM</span>
         </div>
-        <div class="flex flex-col">
-          <div class="flex items-center gap-1.5">
-            <span class="text-xl font-extrabold tracking-tight text-navy-900">Tamayo</span>
-            <span class="text-[11px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-teal-50 text-teal-700 border border-teal-200">eSIM</span>
-          </div>
-          <span class="text-[11px] font-medium text-slate-400 leading-none">tamayo.com</span>
-        </div>
-      </a>
+        <p class="text-xs text-slate-400">tamayo.com</p>
+      </div>
+    </div>
 
-      <!-- Desktop Navigation Links -->
-      <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600">
-        <a href="#storefront" onclick="setActiveTab('local')" class="hover:text-teal-600 transition-colors" data-i18n="navDestinations">目的地</a>
-        <a href="#storefront" onclick="setActiveTab('regional')" class="hover:text-teal-600 transition-colors" data-i18n="navRegional">区域套餐</a>
-        <a href="#compatibility" class="hover:text-teal-600 transition-colors" data-i18n="navCompatibility">兼容性查询</a>
-        <a href="#how-it-works" class="hover:text-teal-600 transition-colors" data-i18n="navGuide">安装指南</a>
-      </nav>
+    <!-- 多语言切换下拉菜单 -->
+    <div class="relative" id="lang-menu-wrapper">
+      <button
+        type="button"
+        onclick="toggleLangMenu(event)"
+        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-medium text-slate-200 transition cursor-pointer"
+        aria-label="Select Language"
+      >
+        <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        </svg>
+        <span id="current-lang-label">English</span>
+        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+        </svg>
+      </button>
 
-      <!-- Utility Controls: Currency, Language, My eSIM Drawer Button -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        
-        <!-- Dynamic Currency Selector -->
-        <div class="relative">
-          <select id="currencySelect" aria-label="Currency Selector" onchange="changeCurrency(this.value)"
-            class="appearance-none bg-slate-100 hover:bg-slate-200/70 text-slate-800 text-xs sm:text-sm font-bold rounded-xl pl-3 pr-7 py-2 cursor-pointer border border-slate-200/80 focus:outline-none focus:ring-2 focus:ring-teal-500 transition">
-            <option value="CNY">CNY ¥</option>
-            <option value="USD">USD $</option>
-            <option value="EUR">EUR €</option>
-          </select>
-          <svg class="w-3.5 h-3.5 text-slate-500 absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-          </svg>
-        </div>
-
-        <!-- Instant Bilingual Switch (ZH / EN) -->
-        <button id="langToggleBtn" onclick="toggleLanguage()"
-          class="inline-flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200/70 text-slate-800 text-xs sm:text-sm font-bold rounded-xl px-3 py-2 border border-slate-200/80 transition cursor-pointer"
-          title="Switch Language / 切换语言">
-          <svg class="w-4 h-4 text-teal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
-          </svg>
-          <span id="langLabel">EN</span>
+      <div
+        id="lang-dropdown"
+        class="hidden absolute end-0 mt-2 w-40 rounded-xl bg-slate-900 border border-slate-700/80 shadow-2xl py-1.5 z-30"
+      >
+        <button type="button" onclick="setLanguage('en')" class="lang-option w-full px-4 py-2 text-start text-sm hover:bg-white/5 flex items-center justify-between text-teal-300 font-semibold" data-lang="en">
+          <span>English</span>
+          <span class="check-icon text-teal-400">✓</span>
         </button>
-
-        <!-- "My eSIM" Orders Drawer Trigger -->
-        <button onclick="openOrdersDrawer()"
-          class="relative inline-flex items-center gap-2 bg-navy-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold rounded-xl px-3.5 sm:px-4 py-2.5 shadow-sm transition cursor-pointer">
-          <svg class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-            <rect x="5" y="2" width="14" height="20" rx="2" />
-            <path d="M12 18h.01" stroke-linecap="round" />
-          </svg>
-          <span data-i18n="navMyEsim">我的 eSIM</span>
-          <span id="orderBadgeCount" class="hidden min-w-[20px] h-5 px-1.5 rounded-full bg-teal-500 text-white text-[11px] font-extrabold flex items-center justify-center">0</span>
+        <button type="button" onclick="setLanguage('es')" class="lang-option w-full px-4 py-2 text-start text-sm hover:bg-white/5 flex items-center justify-between text-slate-300" data-lang="es">
+          <span>Español</span>
+          <span class="check-icon hidden text-teal-400">✓</span>
         </button>
-
+        <button type="button" onclick="setLanguage('zh')" class="lang-option w-full px-4 py-2 text-start text-sm hover:bg-white/5 flex items-center justify-between text-slate-300" data-lang="zh">
+          <span>中文</span>
+          <span class="check-icon hidden text-teal-400">✓</span>
+        </button>
+        <button type="button" onclick="setLanguage('he')" class="lang-option w-full px-4 py-2 text-start text-sm hover:bg-white/5 flex items-center justify-between text-slate-300" data-lang="he">
+          <span>עברית</span>
+          <span class="check-icon hidden text-teal-400">✓</span>
+        </button>
       </div>
     </div>
   </header>
 
-  <!-- ===================================================================== -->
-  <!-- 2. HERO SECTION WITH LIVE DESTINATION SEARCH & QUICK PILLS            -->
-  <!-- ===================================================================== -->
-  <section class="bg-hero-grid border-b border-slate-200/70 pt-10 pb-14 sm:pt-16 sm:pb-20 relative">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      
-      <!-- Top Announcement Pill -->
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-teal-200/80 shadow-xs text-xs sm:text-sm font-semibold text-teal-800 mb-6">
-        <span class="relative flex h-2.5 w-2.5">
-          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
-          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-teal-500"></span>
-        </span>
-        <span data-i18n="heroBadge">官方直连全球 Tier-1 运营商 · 付款后 3 秒极速出码</span>
-      </div>
-
-      <!-- Main Headline -->
-      <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-navy-900 tracking-tight leading-[1.15] mb-5">
-        <span data-i18n="heroTitle1">全球旅行高速上网，</span><br class="hidden sm:inline" />
-        <span class="bg-gradient-to-r from-teal-600 to-cyan-600 bg-clip-text text-transparent" data-i18n="heroTitle2">一张 Tamayo eSIM 轻松搞定</span>
-      </h1>
-
-      <!-- Subtitle -->
-      <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-600 font-normal leading-relaxed mb-8" data-i18n="heroSubtitle">
-        无需拆卸实体 SIM 卡，无昂贵国际漫游费。扫码即刻接入全球 190+ 国家与地区 5G/4G 原生高速网络，落地即联网。
-      </p>
-
-      <!-- Live Search Bar with Autocomplete Dropdown -->
-      <div class="max-w-2xl mx-auto relative z-30 mb-6">
-        <div class="relative flex items-center bg-white rounded-2xl shadow-soft border-2 border-slate-200/90 focus-within:border-teal-500 transition-all p-1.5 sm:p-2">
-          <div class="pl-3 pr-2 text-slate-400">
-            <svg class="w-5 h-5 sm:w-6 sm:h-6 text-teal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-          </div>
-          <input
-            id="heroSearchInput"
-            type="text"
-            autocomplete="off"
-            oninput="handleSearchInput(this.value)"
-            onfocus="handleSearchInput(this.value)"
-            placeholder="搜索您的下一站目的地，例如：日本、美国、欧洲39国..."
-            class="w-full py-2.5 sm:py-3 px-2 text-sm sm:text-base font-medium text-slate-900 placeholder-slate-400 focus:outline-none bg-transparent"
-          />
-          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden p-2 text-slate-400 hover:text-slate-600 cursor-pointer" title="Clear">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-          <a href="#storefront"
-            class="shrink-0 bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm sm:text-base px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl shadow-glow transition cursor-pointer"
-            data-i18n="heroSearchBtn">
-            查找套餐
-          </a>
-        </div>
-
-        <!-- Autocomplete Results Dropdown -->
-        <div id="searchAutocomplete" class="hidden absolute left-0 right-0 mt-2 bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden text-left max-h-80 overflow-y-auto divide-y divide-slate-100">
-          <!-- Populated dynamically via JS -->
-        </div>
-      </div>
-
-      <!-- Popular Destination Quick Pills -->
-      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-12">
-        <span class="text-xs font-semibold text-slate-500 mr-1" data-i18n="popularLabel">热门目的地：</span>
-        <button onclick="openPlanModal('jp')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-teal-50 text-slate-700 hover:text-teal-700 border border-slate-200 hover:border-teal-300 text-xs sm:text-sm font-semibold shadow-2xs transition cursor-pointer">
-          <span>🇯🇵</span><span data-i18n="pillJp">日本</span>
-        </button>
-        <button onclick="openPlanModal('kr')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-teal-50 text-slate-700 hover:text-teal-700 border border-slate-200 hover:border-teal-300 text-xs sm:text-sm font-semibold shadow-2xs transition cursor-pointer">
-          <span>🇰🇷</span><span data-i18n="pillKr">韩国</span>
-        </button>
-        <button onclick="openPlanModal('us')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-teal-50 text-slate-700 hover:text-teal-700 border border-slate-200 hover:border-teal-300 text-xs sm:text-sm font-semibold shadow-2xs transition cursor-pointer">
-          <span>🇺🇸</span><span data-i18n="pillUs">美国</span>
-        </button>
-        <button onclick="openPlanModal('th')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-teal-50 text-slate-700 hover:text-teal-700 border border-slate-200 hover:border-teal-300 text-xs sm:text-sm font-semibold shadow-2xs transition cursor-pointer">
-          <span>🇹🇭</span><span data-i18n="pillTh">泰国</span>
-        </button>
-        <button onclick="openPlanModal('eu39')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-teal-50 text-slate-700 hover:text-teal-700 border border-slate-200 hover:border-teal-300 text-xs sm:text-sm font-semibold shadow-2xs transition cursor-pointer">
-          <span>🇪🇺</span><span data-i18n="pillEu">欧洲39国</span>
-        </button>
-        <button onclick="openPlanModal('global104')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white hover:bg-teal-50 text-slate-700 hover:text-teal-700 border border-slate-200 hover:border-teal-300 text-xs sm:text-sm font-semibold shadow-2xs transition cursor-pointer">
-          <span>🌐</span><span data-i18n="pillGlobal">全球104国</span>
-        </button>
-      </div>
-
-      <!-- Key Value Propositions Grid -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 text-left">
-        <div class="bg-white/90 backdrop-blur-xs p-4 rounded-2xl border border-slate-200/80 shadow-card flex items-start gap-3">
-          <div class="w-9 h-9 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-          </div>
-          <div>
-            <h3 class="text-xs sm:text-sm font-bold text-navy-900" data-i18n="vp1Title">覆盖 190+ 国家/地区</h3>
-            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5" data-i18n="vp1Desc">支持单国、区域及全球漫游</p>
-          </div>
-        </div>
-
-        <div class="bg-white/90 backdrop-blur-xs p-4 rounded-2xl border border-slate-200/80 shadow-card flex items-start gap-3">
-          <div class="w-9 h-9 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
-          </div>
-          <div>
-            <h3 class="text-xs sm:text-sm font-bold text-navy-900" data-i18n="vp2Title">5G/4G 原生高速不限速</h3>
-            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5" data-i18n="vp2Desc">低延迟直连本地主流基站</p>
-          </div>
-        </div>
-
-        <div class="bg-white/90 backdrop-blur-xs p-4 rounded-2xl border border-slate-200/80 shadow-card flex items-start gap-3">
-          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
-            </svg>
-          </div>
-          <div>
-            <h3 class="text-xs sm:text-sm font-bold text-navy-900" data-i18n="vp3Title">保留原卡接听来电/短信</h3>
-            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5" data-i18n="vp3Desc">双卡并行，银行验证码不漏接</p>
-          </div>
-        </div>
-
-        <div class="bg-white/90 backdrop-blur-xs p-4 rounded-2xl border border-slate-200/80 shadow-card flex items-start gap-3">
-          <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
-          </div>
-          <div>
-            <h3 class="text-xs sm:text-sm font-bold text-navy-900" data-i18n="vp4Title">未安装 30 天全额退款</h3>
-            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5" data-i18n="vp4Desc">行程变更无忧，支持热点共享</p>
-          </div>
-        </div>
-      </div>
-
+  <!-- 主体内容区 -->
+  <main class="relative z-10 max-w-2xl w-full mx-auto px-6 py-12 text-center">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/25 text-teal-300 text-xs font-semibold tracking-wide mb-8">
+      <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+      <span data-i18n="badge">LAUNCHING SOON · SYSTEM TESTING</span>
     </div>
-  </section>
 
-  <!-- ===================================================================== -->
-  <!-- 3. STOREFRONT: CATEGORY TABS & DESTINATION GRID                       -->
-  <!-- ===================================================================== -->
-  <section id="storefront" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    
-    <!-- Section Header + Category Tabs -->
-    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+    <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-5">
+      <span data-i18n="h1_1">Global Travel Data,</span><br />
+      <span class="bg-gradient-to-r from-teal-400 to-cyan-300 bg-clip-text text-transparent" data-i18n="h1_2">Arriving Very Soon.</span>
+    </h1>
+
+    <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-10 max-w-xl mx-auto" data-i18n="desc">
+      We are currently finalizing carrier integrations and running private tests. Public eSIM ordering on tamayo.com is not open yet—leave your email below to get notified at launch.
+    </p>
+
+    <!-- 上线提醒订阅框 -->
+    <form id="waitlist-form" onsubmit="handleSubscribe(event)" class="max-w-md mx-auto flex flex-col sm:flex-row gap-3 mb-4">
+      <input
+        id="email-input"
+        type="email"
+        required
+        placeholder="Enter your email address..."
+        class="flex-1 px-4 py-3.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-white placeholder-slate-400 focus:outline-none focus:border-teal-500 text-sm"
+      />
+      <button type="submit" class="px-6 py-3.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold text-sm shadow-lg shadow-teal-600/25 transition cursor-pointer whitespace-nowrap">
+        <span data-i18n="btn">Notify Me</span>
+      </button>
+    </form>
+
+    <div id="waitlist-success" class="hidden max-w-md mx-auto p-4 rounded-xl bg-teal-500/15 border border-teal-500/30 text-teal-200 text-sm mb-4">
+      <span data-i18n="success">
+        You're on the list! We'll email you as soon as Tamayo eSIM goes live.
+      </span>
+    </div>
+
+    <!-- 核心特性标签 -->
+    <div class="mt-12 pt-8 border-t border-slate-800/80 grid grid-cols-3 gap-4 text-center">
       <div>
-        <span class="text-xs font-extrabold uppercase tracking-wider text-teal-600" data-i18n="storeEyebrow">选择您的旅行目的地</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1" data-i18n="storeTitle">灵活透明的全球 eSIM 流量方案</h2>
+        <div class="text-lg sm:text-xl font-bold text-white" dir="ltr">190+</div>
+        <div class="text-xs text-slate-400 mt-1" data-i18n="stat1">Countries & Regions</div>
       </div>
-
-      <!-- Category Switcher Tabs -->
-      <div class="inline-flex p-1.5 rounded-2xl bg-slate-200/75 border border-slate-200 self-start md:self-auto overflow-x-auto max-w-full">
-        <button id="tab-local" onclick="setActiveTab('local')"
-          class="px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer bg-white text-navy-900 shadow-xs"
-          data-i18n="tabLocal">
-          热门国家/地区
-        </button>
-        <button id="tab-regional" onclick="setActiveTab('regional')"
-          class="px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer text-slate-600 hover:text-navy-900"
-          data-i18n="tabRegional">
-          区域多国漫游
-        </button>
-        <button id="tab-global" onclick="setActiveTab('global')"
-          class="px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer text-slate-600 hover:text-navy-900"
-          data-i18n="tabGlobal">
-          全球通套餐
-        </button>
+      <div>
+        <div class="text-lg sm:text-xl font-bold text-white" dir="ltr">5G / 4G</div>
+        <div class="text-xs text-slate-400 mt-1" data-i18n="stat2">Tier-1 Local Carriers</div>
+      </div>
+      <div>
+        <div class="text-lg sm:text-xl font-bold text-white" data-i18n="stat3_val">3 Sec</div>
+        <div class="text-xs text-slate-400 mt-1" data-i18n="stat3">Instant QR Delivery</div>
       </div>
     </div>
+  </main>
 
-    <!-- Filter Status Banner (shown when searching) -->
-    <div id="searchFilterStatus" class="hidden mb-6 flex items-center justify-between bg-teal-50 border border-teal-200 rounded-xl px-4 py-3 text-sm text-teal-900">
-      <span id="searchFilterText" class="font-medium"></span>
-      <button onclick="clearSearch()" class="font-bold text-teal-700 hover:underline cursor-pointer" data-i18n="resetFilter">查看全部目的地</button>
-    </div>
-
-    <!-- Destinations Grid -->
-    <div id="destinationsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-      <!-- Rendered dynamically by JS -->
-    </div>
-
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- 4. INTERACTIVE DEVICE COMPATIBILITY CHECKER                           -->
-  <!-- ===================================================================== -->
-  <section id="compatibility" class="py-14 sm:py-20 bg-white border-y border-slate-200/80">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="bg-gradient-to-br from-navy-900 via-slate-900 to-slate-800 rounded-3xl p-6 sm:p-10 lg:p-12 text-white shadow-xl relative overflow-hidden">
-        
-        <!-- Subtle ambient glow -->
-        <div class="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-teal-500/20 blur-3xl pointer-events-none"></div>
-        <div class="absolute -left-20 -bottom-20 w-72 h-72 rounded-full bg-cyan-500/15 blur-3xl pointer-events-none"></div>
-
-        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          
-          <!-- Left Explanation -->
-          <div class="lg:col-span-6">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-teal-500/20 border border-teal-400/30 text-teal-300 text-xs font-bold mb-4">
-              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span data-i18n="compatBadge">购买前 10 秒自检</span>
-            </span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-3" data-i18n="compatTitle">
-              我的手机支持 Tamayo eSIM 吗？
-            </h2>
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6" data-i18n="compatSubtitle">
-              2018 年后发布的大多数主流旗舰机型均已内置 eSIM 芯片。选择您的设备型号立即验证，或使用通用拨号指令快速确认。
-            </p>
-
-            <!-- Universal *#06# EID Tip Card -->
-            <div class="bg-white/10 backdrop-blur-xs border border-white/15 rounded-2xl p-4 flex items-start gap-3.5">
-              <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-300 font-mono font-extrabold text-xs flex items-center justify-center shrink-0 border border-cyan-400/30">
-                *#06#
-              </div>
-              <div class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                <strong class="text-white block mb-0.5" data-i18n="eidTipTitle">通用终极验证法：拨打 *#06#</strong>
-                <span data-i18n="eidTipDesc">打开手机拨号键盘输入 <code class="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300 font-mono">*#06#</code>，若屏幕显示的设备信息中包含 <strong class="text-teal-300">EID</strong> 条形码或 32 位数字，即代表您的手机硬件支持 eSIM（需确保无运营商网络锁）。</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Interactive Selector Box -->
-          <div class="lg:col-span-6 bg-white text-slate-900 rounded-2xl p-6 sm:p-7 shadow-lg">
-            <div class="space-y-4">
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5" data-i18n="compatBrandLabel">1. 选择手机品牌</label>
-                <select id="compatBrandSelect" onchange="updateCompatModels()"
-                  class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-bold text-navy-900 focus:outline-none focus:ring-2 focus:ring-teal-500">
-                  <option value="apple">Apple iPhone</option>
-                  <option value="samsung">Samsung Galaxy</option>
-                  <option value="pixel">Google Pixel</option>
-                  <option value="android">Xiaomi / Oppo / Sony / 其他安卓</option>
-                </select>
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5" data-i18n="compatModelLabel">2. 选择具体机型</label>
-                <select id="compatModelSelect" onchange="evaluateCompatibility()"
-                  class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-bold text-navy-900 focus:outline-none focus:ring-2 focus:ring-teal-500">
-                  <!-- Populated dynamically -->
-                </select>
-              </div>
-
-              <!-- Live Compatibility Result Box -->
-              <div id="compatResultBox" class="rounded-2xl p-4 border transition-all">
-                <!-- Populated dynamically -->
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- 5. HOW IT WORKS (3-STEP VISUAL ONBOARDING)                            -->
-  <!-- ===================================================================== -->
-  <section id="how-it-works" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center max-w-2xl mx-auto mb-12">
-      <span class="text-xs font-extrabold uppercase tracking-wider text-teal-600" data-i18n="howEyebrow">极简三步激活</span>
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1" data-i18n="howTitle">从下单到落地联网，只需 2 分钟</h2>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-      <!-- Step 1 -->
-      <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-card relative">
-        <div class="w-12 h-12 rounded-2xl bg-teal-600 text-white font-extrabold text-lg flex items-center justify-center mb-5 shadow-glow">
-          1
-        </div>
-        <h3 class="text-lg font-extrabold text-navy-900 mb-2" data-i18n="step1Title">选择目的地与流量套餐</h3>
-        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step1Desc">
-          根据出行天数选择定量流量或每日无限流量套餐。支持多币种结算，支付后系统即刻生成专属 eSIM 二维码。
-        </p>
-      </div>
-
-      <!-- Step 2 -->
-      <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-card relative">
-        <div class="w-12 h-12 rounded-2xl bg-cyan-600 text-white font-extrabold text-lg flex items-center justify-center mb-5 shadow-md">
-          2
-        </div>
-        <h3 class="text-lg font-extrabold text-navy-900 mb-2" data-i18n="step2Title">出发前扫码安装 eSIM</h3>
-        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step2Desc">
-          在 Wi-Fi 环境下打开手机「设置 → 蜂窝网络 → 添加 eSIM」，扫描二维码或粘贴激活码，30 秒完成配置。
-        </p>
-      </div>
-
-      <!-- Step 3 -->
-      <div class="bg-white rounded-3xl p-7 border border-slate-200/80 shadow-card relative">
-        <div class="w-12 h-12 rounded-2xl bg-navy-900 text-white font-extrabold text-lg flex items-center justify-center mb-5 shadow-md">
-          3
-        </div>
-        <h3 class="text-lg font-extrabold text-navy-900 mb-2" data-i18n="step3Title">落地开启漫游即刻联网</h3>
-        <p class="text-sm text-slate-600 leading-relaxed" data-i18n="step3Desc">
-          飞机降落后将移动数据切换至 Tamayo eSIM 并开启「数据漫游」，套餐有效期自首次连接当地基站起算。
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- 6. COMPARISON TABLE & INTERACTIVE FAQ                                 -->
-  <!-- ===================================================================== -->
-  <section class="py-14 sm:py-20 bg-white border-t border-slate-200/80">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- Comparison Matrix -->
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="text-xs font-extrabold uppercase tracking-wider text-teal-600" data-i18n="compEyebrow">为什么选择 Tamayo</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1" data-i18n="compTitle">全面超越传统出境上网方式</h2>
-      </div>
-
-      <div class="overflow-x-auto rounded-3xl border border-slate-200 shadow-card mb-20">
-        <table class="w-full text-left border-collapse min-w-[600px]">
-          <thead>
-            <tr class="bg-slate-50 border-b border-slate-200 text-xs sm:text-sm">
-              <th class="py-4 px-6 font-bold text-slate-500" data-i18n="compColFeature">对比维度</th>
-              <th class="py-4 px-6 font-extrabold text-white bg-navy-900">
-                <div class="flex items-center gap-2">
-                  <span>Tamayo eSIM</span>
-                  <span class="text-[10px] px-2 py-0.5 rounded-full bg-teal-500 text-white uppercase">Recommended</span>
-                </div>
-              </th>
-              <th class="py-4 px-6 font-bold text-slate-700" data-i18n="compColRoaming">运营商国际漫游</th>
-              <th class="py-4 px-6 font-bold text-slate-700" data-i18n="compColPhysical">实体卡 / 随身 Wi-Fi</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-slate-200 text-xs sm:text-sm">
-            <tr>
-              <td class="py-4 px-6 font-semibold text-slate-800" data-i18n="compRow1">获取速度</td>
-              <td class="py-4 px-6 font-bold text-teal-700 bg-teal-50/40" data-i18n="compRow1A">✅ 线上秒发二维码，无需等待快递</td>
-              <td class="py-4 px-6 text-slate-600" data-i18n="compRow1B">需提前致电开通</td>
-              <td class="py-4 px-6 text-slate-600" data-i18n="compRow1C">需快递邮寄或机场排队自取</td>
-            </tr>
-            <tr>
-              <td class="py-4 px-6 font-semibold text-slate-800" data-i18n="compRow2">流量资费</td>
-              <td class="py-4 px-6 font-bold text-teal-700 bg-teal-50/40" data-i18n="compRow2A">✅ 本地批发直连价，低至 ¥20 起</td>
-              <td class="py-4 px-6 text-rose-600 font-medium" data-i18n="compRow2B">❌ 极高（¥30-¥60/天，易产生天价账单）</td>
-              <td class="py-4 px-6 text-slate-600" data-i18n="compRow2C">中等，随身 Wi-Fi 需押金与归还</td>
-            </tr>
-            <tr>
-              <td class="py-4 px-6 font-semibold text-slate-800" data-i18n="compRow3">原号码通话与短信</td>
-              <td class="py-4 px-6 font-bold text-teal-700 bg-teal-50/40" data-i18n="compRow3A">✅ 保留主卡，随时接收银行/App验证码</td>
-              <td class="py-4 px-6 text-slate-600" data-i18n="compRow3B">保留主卡</td>
-              <td class="py-4 px-6 text-rose-600 font-medium" data-i18n="compRow3C">❌ 拔卡后失联，或需额外携带充电设备</td>
-            </tr>
-            <tr>
-              <td class="py-4 px-6 font-semibold text-slate-800" data-i18n="compRow4">网络质量与热点</td>
-              <td class="py-4 px-6 font-bold text-teal-700 bg-teal-50/40" data-i18n="compRow4A">✅ 直连当地 5G/4G 头部基站，支持热点</td>
-              <td class="py-4 px-6 text-slate-600" data-i18n="compRow4B">绕行回国网关，延迟较高</td>
-              <td class="py-4 px-6 text-slate-600" data-i18n="compRow4C">随身 Wi-Fi 续航焦虑，多人共享降速</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Interactive FAQ Accordion -->
-      <div class="max-w-3xl mx-auto">
-        <div class="text-center mb-8">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-teal-600" data-i18n="faqEyebrow">常见问题解答</span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1" data-i18n="faqTitle">关于 Tamayo eSIM 您可能想了解</h2>
-        </div>
-
-        <div id="faqContainer" class="space-y-3">
-          <!-- Rendered dynamically via JS -->
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- 7. FOOTER (tamayo.com)                                                -->
-  <!-- ===================================================================== -->
-  <footer class="bg-navy-950 text-slate-400 pt-14 pb-10 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800/80">
-        
-        <!-- Brand Column -->
-        <div class="lg:col-span-1">
-          <div class="flex items-center gap-2.5 mb-4">
-            <div class="w-9 h-9 rounded-xl bg-teal-600 flex items-center justify-center text-white">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M3.6 9h16.8M3.6 15h16.8" stroke-linecap="round" />
-                <path d="M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18" stroke-linecap="round" />
-              </svg>
-            </div>
-            <span class="text-xl font-extrabold text-white tracking-tight">Tamayo</span>
-          </div>
-          <p class="text-sm text-slate-400 leading-relaxed mb-4" data-i18n="footerDesc">
-            Tamayo (tamayo.com) 致力于为全球旅行者、商务人士与数字游民提供即时、透明、高速的跨境移动数据连接服务。
-          </p>
-          <a href="mailto:support@tamayo.com" class="inline-flex items-center gap-2 text-sm font-semibold text-teal-400 hover:text-teal-300">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-            support@tamayo.com
-          </a>
-        </div>
-
-        <!-- Popular Destinations -->
-        <div>
-          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4" data-i18n="footerCol1">热门目的地</h4>
-          <ul class="space-y-2.5 text-sm">
-            <li><button onclick="openPlanModal('jp')" class="hover:text-white transition cursor-pointer" data-i18n="pillJp">日本 eSIM</button></li>
-            <li><button onclick="openPlanModal('kr')" class="hover:text-white transition cursor-pointer" data-i18n="pillKr">韩国 eSIM</button></li>
-            <li><button onclick="openPlanModal('us')" class="hover:text-white transition cursor-pointer" data-i18n="pillUs">美国 eSIM</button></li>
-            <li><button onclick="openPlanModal('eu39')" class="hover:text-white transition cursor-pointer" data-i18n="pillEu">欧洲39国 eSIM</button></li>
-            <li><button onclick="openPlanModal('global104')" class="hover:text-white transition cursor-pointer" data-i18n="pillGlobal">全球104国 eSIM</button></li>
-          </ul>
-        </div>
-
-        <!-- Support & Help -->
-        <div>
-          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4" data-i18n="footerCol2">帮助与支持</h4>
-          <ul class="space-y-2.5 text-sm">
-            <li><a href="#compatibility" class="hover:text-white transition" data-i18n="navCompatibility">支持设备查询</a></li>
-            <li><a href="#how-it-works" class="hover:text-white transition" data-i18n="navGuide">eSIM 安装教程</a></li>
-            <li><button onclick="openOrdersDrawer()" class="hover:text-white transition cursor-pointer" data-i18n="navMyEsim">查询我的订单</button></li>
-            <li><a href="#faqContainer" class="hover:text-white transition" data-i18n="footerRefund">30 天退款政策</a></li>
-          </ul>
-        </div>
-
-        <!-- Trust & Payment Badges -->
-        <div>
-          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4" data-i18n="footerCol3">安全支付与保障</h4>
-          <div class="flex flex-wrap gap-2 mb-4">
-            <span class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200">VISA</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200">Mastercard</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200">Apple Pay</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200">Google Pay</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 text-xs font-bold text-sky-400">Alipay 支付宝</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-800 border border-slate-700 text-xs font-bold text-emerald-400">WeChat Pay</span>
-          </div>
-          <p class="text-xs text-slate-500 leading-relaxed" data-i18n="footerSecurity">
-            GSMA 认证标准 eSIM SM-DP+ 远程配置架构 · 256-bit SSL 加密交易保护。
-          </p>
-        </div>
-
-      </div>
-
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-        <p>© 2026 Tamayo Connectivity Inc. (tamayo.com). All rights reserved.</p>
-        <div class="flex items-center gap-6">
-          <a href="#storefront" class="hover:text-slate-300" data-i18n="footerTerms">服务条款</a>
-          <a href="#storefront" class="hover:text-slate-300" data-i18n="footerPrivacy">隐私政策</a>
-          <span class="text-teal-500 font-semibold">● All Systems Operational</span>
-        </div>
-      </div>
-    </div>
+  <!-- 底部版权 -->
+  <footer class="relative z-10 max-w-5xl w-full mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 border-t border-slate-900">
+    <span><span dir="ltr">© 2026 Tamayo (tamayo.com).</span> <span data-i18n="rights">All rights reserved.</span></span>
+    <span><span data-i18n="contact">Contact:</span> <span dir="ltr">support@tamayo.com</span></span>
   </footer>
 
-  <!-- ===================================================================== -->
-  <!-- 8. INTERACTIVE PLAN SELECTION & INSTANT FULFILLMENT MODAL             -->
-  <!-- ===================================================================== -->
-  <div id="planModalBackdrop" class="hidden fixed inset-0 z-50 bg-navy-950/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 overflow-y-auto" onclick="closePlanModalOnBackdrop(event)">
-    <div id="planModalContent" class="animate-modal bg-white w-full sm:max-w-2xl rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-200 max-h-[92vh] flex flex-col overflow-hidden" onclick="event.stopPropagation()">
-      <!-- Populated dynamically via JS -->
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- 9. "MY ESIM" ORDERS SLIDE-OVER DRAWER                                 -->
-  <!-- ===================================================================== -->
-  <div id="ordersDrawerBackdrop" class="hidden fixed inset-0 z-50 bg-navy-950/60 backdrop-blur-xs flex justify-end" onclick="closeOrdersDrawer()">
-    <div class="bg-white w-full max-w-md h-full shadow-2xl flex flex-col overflow-hidden" onclick="event.stopPropagation()">
-      
-      <!-- Drawer Header -->
-      <div class="px-6 py-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg bg-navy-900 text-cyan-400 flex items-center justify-center">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <rect x="5" y="2" width="14" height="20" rx="2" />
-              <path d="M12 18h.01" stroke-linecap="round" />
-            </svg>
-          </div>
-          <div>
-            <h3 class="text-base font-extrabold text-navy-900" data-i18n="drawerTitle">我的 eSIM 订单与激活码</h3>
-            <p class="text-xs text-slate-500">tamayo.com</p>
-          </div>
-        </div>
-        <button onclick="closeOrdersDrawer()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition cursor-pointer">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Drawer Body -->
-      <div id="ordersDrawerBody" class="flex-1 overflow-y-auto p-6 space-y-5 bg-slate-50/50">
-        <!-- Populated dynamically via JS -->
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- 10. TOAST NOTIFICATION BANNER (NO ALERT() USED)                       -->
-  <!-- ===================================================================== -->
-  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2"></div>
-
-  <!-- ===================================================================== -->
-  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
-  <!-- ===================================================================== -->
   <script>
-    // -------------------------------------------------------------------------
-    // 1. CURRENCY CONFIGURATION & LIVE CONVERSION
-    // -------------------------------------------------------------------------
-    const CURRENCIES = {
-      CNY: { symbol: '¥', rate: 7.20, decimals: 0 },
-      USD: { symbol: '$', rate: 1.00, decimals: 2 },
-      EUR: { symbol: '€', rate: 0.92, decimals: 2 }
-    };
-
-    function formatPrice(usdAmount) {
-      const cfg = CURRENCIES[STATE.currency] || CURRENCIES.CNY;
-      const converted = usdAmount * cfg.rate;
-      if (cfg.decimals === 0) {
-        return `${cfg.symbol}${Math.round(converted)}`;
-      }
-      return `${cfg.symbol}${converted.toFixed(cfg.decimals)}`;
-    }
-
-    // -------------------------------------------------------------------------
-    // 2. BILINGUAL DICTIONARY (ZH / EN)
-    // -------------------------------------------------------------------------
-    const I18N = {
-      zh: {
-        navDestinations: '目的地',
-        navRegional: '区域套餐',
-        navCompatibility: '兼容性查询',
-        navGuide: '安装指南',
-        navMyEsim: '我的 eSIM',
-        heroBadge: '官方直连全球 Tier-1 运营商 · 付款后 3 秒极速出码',
-        heroTitle1: '全球旅行高速上网，',
-        heroTitle2: '一张 Tamayo eSIM 轻松搞定',
-        heroSubtitle: '无需拆卸实体 SIM 卡，无昂贵国际漫游费。扫码即刻接入全球 190+ 国家与地区 5G/4G 原生高速网络，落地即联网。',
-        heroSearchPlaceholder: '搜索您的下一站目的地，例如：日本、美国、欧洲39国...',
-        heroSearchBtn: '查找套餐',
-        popularLabel: '热门目的地：',
-        pillJp: '日本',
-        pillKr: '韩国',
-        pillUs: '美国',
-        pillTh: '泰国',
-        pillEu: '欧洲39国',
-        pillGlobal: '全球104国',
-        vp1Title: '覆盖 190+ 国家/地区',
-        vp1Desc: '支持单国、区域及全球漫游',
-        vp2Title: '5G/4G 原生高速不限速',
-        vp2Desc: '低延迟直连本地主流基站',
-        vp3Title: '保留原卡接听来电/短信',
-        vp3Desc: '双卡并行，银行验证码不漏接',
-        vp4Title: '未安装 30 天全额退款',
-        vp4Desc: '行程变更无忧，支持热点共享',
-        storeEyebrow: '选择您的旅行目的地',
-        storeTitle: '灵活透明的全球 eSIM 流量方案',
-        tabLocal: '热门国家/地区',
-        tabRegional: '区域多国漫游',
-        tabGlobal: '全球通套餐',
-        resetFilter: '查看全部目的地',
-        fromPrice: '起',
-        countriesCovered: '个国家/地区',
-        singleCountry: '本地原生网络',
-        viewPlans: '选择套餐',
-        compatBadge: '购买前 10 秒自检',
-        compatTitle: '我的手机支持 Tamayo eSIM 吗？',
-        compatSubtitle: '2018 年后发布的大多数主流旗舰机型均已内置 eSIM 芯片。选择您的设备型号立即验证，或使用通用拨号指令快速确认。',
-        eidTipTitle: '通用终极验证法：拨打 *#06#',
-        eidTipDesc: '打开手机拨号键盘输入 *#06#，若屏幕显示的设备信息中包含 EID 条形码或 32 位数字，即代表您的手机硬件支持 eSIM（需确保无运营商网络锁）。',
-        compatBrandLabel: '1. 选择手机品牌',
-        compatModelLabel: '2. 选择具体机型',
-        howEyebrow: '极简三步激活',
-        howTitle: '从下单到落地联网，只需 2 分钟',
-        step1Title: '选择目的地与流量套餐',
-        step1Desc: '根据出行天数选择定量流量或每日无限流量套餐。支持多币种结算，支付后系统即刻生成专属 eSIM 二维码。',
-        step2Title: '出发前扫码安装 eSIM',
-        step2Desc: '在 Wi-Fi 环境下打开手机「设置 → 蜂窝网络 → 添加 eSIM」，扫描二维码或粘贴激活码，30 秒完成配置。',
-        step3Title: '落地开启漫游即刻联网',
-        step3Desc: '飞机降落后将移动数据切换至 Tamayo eSIM 并开启「数据漫游」，套餐有效期自首次连接当地基站起算。',
-        compEyebrow: '为什么选择 Tamayo',
-        compTitle: '全面超越传统出境上网方式',
-        compColFeature: '对比维度',
-        compColRoaming: '运营商国际漫游',
-        compColPhysical: '实体卡 / 随身 Wi-Fi',
-        compRow1: '获取速度',
-        compRow1A: '✅ 线上秒发二维码，无需等待快递',
-        compRow1B: '需提前致电开通',
-        compRow1C: '需快递邮寄或机场排队自取',
-        compRow2: '流量资费',
-        compRow2A: '✅ 本地批发直连价，低至 ¥20 起',
-        compRow2B: '❌ 极高（¥30-¥60/天，易产生天价账单）',
-        compRow2C: '中等，随身 Wi-Fi 需押金与归还',
-        compRow3: '原号码通话与短信',
-        compRow3A: '✅ 保留主卡，随时接收银行/App验证码',
-        compRow3B: '保留主卡',
-        compRow3C: '❌ 拔卡后失联，或需额外携带充电设备',
-        compRow4: '网络质量与热点',
-        compRow4A: '✅ 直连当地 5G/4G 头部基站，支持热点',
-        compRow4B: '绕行回国网关，延迟较高',
-        compRow4C: '随身 Wi-Fi 续航焦虑，多人共享降速',
-        faqEyebrow: '常见问题解答',
-        faqTitle: '关于 Tamayo eSIM 您可能想了解',
-        footerDesc: 'Tamayo (tamayo.com) 致力于为全球旅行者、商务人士与数字游民提供即时、透明、高速的跨境移动数据连接服务。',
-        footerCol1: '热门目的地',
-        footerCol2: '帮助与支持',
-        footerCol3: '安全支付与保障',
-        footerRefund: '30 天退款政策',
-        footerSecurity: 'GSMA 认证标准 eSIM SM-DP+ 远程配置架构 · 256-bit SSL 加密交易保护。',
-        footerTerms: '服务条款',
-        footerPrivacy: '隐私政策',
-        drawerTitle: '我的 eSIM 订单与激活码',
-        drawerEmptyTitle: '您还没有购买过 eSIM 套餐',
-        drawerEmptyDesc: '选择您的出行目的地，支付后即可在此随时查看激活二维码与 SM-DP+ 手动配置参数。',
-        drawerBrowseBtn: '立即浏览目的地',
-        // Modal strings
-        modalFixedTab: '定量流量套餐',
-        modalUnlimitedTab: '每日无限流量',
-        modalUnlimitedNote: '每日享 1GB 5G/4G 原生高速流量，超出后保持 512kbps 无限畅享（次日自动重置高速额度）。',
-        modalCarriers: '合作运营商',
-        modalHotspot: '支持个人热点共享',
-        modalCoverageList: '覆盖国家/地区列表',
-        modalEmailLabel: '接收二维码的电子邮箱',
-        modalEmailPlaceholder: 'name@example.com',
-        modalPayMethod: '支付方式',
-        modalPayBtn: '立即支付并获取二维码',
-        modalProcessing: '正在向 GSMA SM-DP+ 服务器申请专属 eSIM 配置文件...',
-        modalSuccessTitle: '支付成功！您的 eSIM 已就绪',
-        modalSuccessSub: '激活二维码已同步发送至您的邮箱，并已保存至右上角「我的 eSIM」。',
-        modalSmdpLabel: 'SM-DP+ 服务器地址',
-        modalCodeLabel: '激活码 (Activation Code)',
-        modalCopyBtn: '复制',
-        modalCopiedToast: '已复制到剪贴板',
-        modalInvalidEmail: '请输入有效的电子邮箱地址以接收 eSIM 二维码',
-        modalViewDrawerBtn: '在「我的 eSIM」中管理',
-        perGb: '/ GB',
-        perDay: '/ 天',
-        daysUnit: '天有效期',
-        unlimitedDailyBadge: '每日1GB高速+无限流量'
-      },
+    const translations = {
       en: {
-        navDestinations: 'Destinations',
-        navRegional: 'Regional Plans',
-        navCompatibility: 'Compatibility',
-        navGuide: 'How It Works',
-        navMyEsim: 'My eSIMs',
-        heroBadge: 'Direct Tier-1 Carrier Roaming · Instant QR Delivery in 3 Seconds',
-        heroTitle1: 'Seamless Global Travel Data,',
-        heroTitle2: 'Powered by Tamayo eSIM',
-        heroSubtitle: 'Keep your physical SIM active for calls & SMS while enjoying instant 5G/4G high-speed data across 190+ countries and regions. No roaming bill shock.',
-        heroSearchPlaceholder: 'Search your next destination (e.g., Japan, USA, Europe 39)...',
-        heroSearchBtn: 'Find Plans',
-        popularLabel: 'Popular:',
-        pillJp: 'Japan',
-        pillKr: 'South Korea',
-        pillUs: 'United States',
-        pillTh: 'Thailand',
-        pillEu: 'Europe 39',
-        pillGlobal: 'Global 104',
-        vp1Title: '190+ Countries Covered',
-        vp1Desc: 'Local, regional & global data plans',
-        vp2Title: '5G/4G Native High Speed',
-        vp2Desc: 'Low-latency local Tier-1 networks',
-        vp3Title: 'Keep Primary SIM Active',
-        vp3Desc: 'Receive bank OTPs & calls seamlessly',
-        vp4Title: '30-Day Refund Guarantee',
-        vp4Desc: 'Full refund for uninstalled eSIMs',
-        storeEyebrow: 'Choose Your Destination',
-        storeTitle: 'Transparent Travel eSIM Data Plans',
-        tabLocal: 'Popular Countries',
-        tabRegional: 'Regional Plans',
-        tabGlobal: 'Global Plans',
-        resetFilter: 'Show all destinations',
-        fromPrice: 'From',
-        countriesCovered: 'Countries/Regions',
-        singleCountry: 'Local Tier-1 Network',
-        viewPlans: 'Select Plan',
-        compatBadge: '10-Second Device Check',
-        compatTitle: 'Does My Phone Support Tamayo eSIM?',
-        compatSubtitle: 'Most flagship smartphones released since 2018 include built-in eSIM hardware. Select your model below or dial *#06# to verify instantly.',
-        eidTipTitle: 'Universal Check: Dial *#06#',
-        eidTipDesc: 'Open your phone dialer and enter *#06#. If an EID barcode or 32-digit EID number appears on screen, your device supports eSIM (must be carrier-unlocked).',
-        compatBrandLabel: '1. Select Phone Brand',
-        compatModelLabel: '2. Select Device Model',
-        howEyebrow: 'Simple 3-Step Setup',
-        howTitle: 'Get Connected in Under 2 Minutes',
-        step1Title: 'Pick Destination & Data Plan',
-        step1Desc: 'Choose between Fixed Data or Daily Unlimited Data plans. Pay in your preferred currency and receive your QR code instantly.',
-        step2Title: 'Scan QR Code Before Departure',
-        step2Desc: 'On Wi-Fi, go to Settings → Cellular/Mobile Data → Add eSIM, scan your QR code or enter the activation code manually.',
-        step3Title: 'Turn On Roaming Upon Arrival',
-        step3Desc: 'Switch mobile data to your Tamayo eSIM and enable Data Roaming when you land. Validity starts only upon first network connection.',
-        compEyebrow: 'Why Tamayo',
-        compTitle: 'Built for Modern International Travelers',
-        compColFeature: 'Feature',
-        compColRoaming: 'Carrier Roaming',
-        compColPhysical: 'Plastic SIM / Pocket Wi-Fi',
-        compRow1: 'Delivery Speed',
-        compRow1A: '✅ Instant digital QR code in seconds',
-        compRow1B: 'Requires carrier activation',
-        compRow1C: 'Shipping delays or airport queues',
-        compRow2: 'Data Pricing',
-        compRow2A: '✅ Direct wholesale rates starting ~$3.50',
-        compRow2B: '❌ Expensive ($10–$15/day roaming passes)',
-        compRow2C: 'Moderate + device deposit & return fees',
-        compRow3: 'Primary Phone Number',
-        compRow3A: '✅ Keep your primary SIM for calls & 2FA SMS',
-        compRow3B: 'Kept active',
-        compRow3C: '❌ Lose primary number when swapping SIMs',
-        compRow4: 'Speed & Hotspot',
-        compRow4A: '✅ Direct 5G/4G local breakout + hotspot',
-        compRow4B: 'High latency backhaul routing',
-        compRow4C: 'Extra battery to charge & carry',
-        faqEyebrow: 'FAQ',
-        faqTitle: 'Frequently Asked Questions',
-        footerDesc: 'Tamayo (tamayo.com) provides instant, transparent, high-speed cross-border mobile data connectivity for global travelers and digital nomads.',
-        footerCol1: 'Top Destinations',
-        footerCol2: 'Help & Support',
-        footerCol3: 'Secure Payment & Trust',
-        footerRefund: '30-Day Refund Policy',
-        footerSecurity: 'GSMA-compliant SM-DP+ provisioning · 256-bit SSL encrypted checkout.',
-        footerTerms: 'Terms of Service',
-        footerPrivacy: 'Privacy Policy',
-        drawerTitle: 'My eSIM Orders & QR Codes',
-        drawerEmptyTitle: 'No eSIM Plans Purchased Yet',
-        drawerEmptyDesc: 'Pick a destination and complete checkout to access your instant eSIM QR codes and manual SM-DP+ installation details here.',
-        drawerBrowseBtn: 'Explore Destinations',
-        // Modal strings
-        modalFixedTab: 'Fixed Data Plans',
-        modalUnlimitedTab: 'Daily Unlimited Data',
-        modalUnlimitedNote: 'Includes 1GB/day of full-speed 5G/4G data, followed by unlimited data at 512kbps (high-speed quota resets every 24 hours).',
-        modalCarriers: 'Local Tier-1 Carriers',
-        modalHotspot: 'Hotspot / Tethering Enabled',
-        modalCoverageList: 'Included Countries & Regions',
-        modalEmailLabel: 'Email Address for QR Delivery',
-        modalEmailPlaceholder: 'name@example.com',
-        modalPayMethod: 'Payment Method',
-        modalPayBtn: 'Pay Now & Get Instant QR Code',
-        modalProcessing: 'Provisioning your eSIM profile via GSMA SM-DP+ server...',
-        modalSuccessTitle: 'Payment Confirmed! Your eSIM is Ready',
-        modalSuccessSub: 'Your QR code has been sent to your email and saved in "My eSIMs".',
-        modalSmdpLabel: 'SM-DP+ Address',
-        modalCodeLabel: 'Activation Code',
-        modalCopyBtn: 'Copy',
-        modalCopiedToast: 'Copied to clipboard',
-        modalInvalidEmail: 'Please enter a valid email address to receive your eSIM QR code',
-        modalViewDrawerBtn: 'Manage in "My eSIMs"',
-        perGb: '/ GB',
-        perDay: '/ day',
-        daysUnit: 'Days',
-        unlimitedDailyBadge: '1GB/day High-Speed + Unlimited'
+        label: 'English',
+        dir: 'ltr',
+        badge: 'LAUNCHING SOON · SYSTEM TESTING',
+        h1_1: 'Global Travel Data,',
+        h1_2: 'Arriving Very Soon.',
+        desc: 'We are currently finalizing carrier integrations and running private tests. Public eSIM ordering on tamayo.com is not open yet—leave your email below to get notified at launch.',
+        placeholder: 'Enter your email address...',
+        btn: 'Notify Me',
+        success: "You're on the list! We'll email you as soon as Tamayo eSIM goes live.",
+        stat1: 'Countries & Regions',
+        stat2: 'Tier-1 Local Carriers',
+        stat3_val: '3 Sec',
+        stat3: 'Instant QR Delivery',
+        rights: 'All rights reserved.',
+        contact: 'Contact:'
+      },
+      es: {
+        label: 'Español',
+        dir: 'ltr',
+        badge: 'PRÓXIMAMENTE · PRUEBAS DEL SISTEMA',
+        h1_1: 'Datos móviles globales,',
+        h1_2: 'muy pronto disponibles.',
+        desc: 'Estamos finalizando la integración con operadores y realizando pruebas privadas. La compra pública de eSIM en tamayo.com aún no está abierta; deja tu correo para avisarte en el lanzamiento.',
+        placeholder: 'Ingresa tu correo electrónico...',
+        btn: 'Notificarme',
+        success: '¡Ya estás en la lista! Te enviaremos un correo en cuanto Tamayo eSIM esté disponible.',
+        stat1: 'Países y regiones',
+        stat2: 'Operadores locales líderes',
+        stat3_val: '3 Seg',
+        stat3: 'Entrega QR instantánea',
+        rights: 'Todos los derechos reservados.',
+        contact: 'Contacto:'
+      },
+      zh: {
+        label: '中文',
+        dir: 'ltr',
+        badge: '即将正式上线 · 系统内测中',
+        h1_1: '全球旅行高速流量，',
+        h1_2: '即将正式开启。',
+        desc: '我们正在进行全球运营商网络联调与系统内测，tamayo.com 暂未对外开放下单。留下您的邮箱，正式上线时我们将第一时间通知您。',
+        placeholder: '请输入您的邮箱地址...',
+        btn: '上线通知我',
+        success: '登记成功！Tamayo eSIM 正式上线后我们会第一时间通过邮件通知您。',
+        stat1: '覆盖国家与地区',
+        stat2: '当地一线原生网络',
+        stat3_val: '3 秒',
+        stat3: '扫码即刻激活',
+        rights: '保留所有权利。',
+        contact: '联系邮箱：'
+      },
+      he: {
+        label: 'עברית',
+        dir: 'rtl',
+        badge: 'בקרוב · בבדיקות מערכת',
+        h1_1: 'גלישה גלובלית למטיילים,',
+        h1_2: 'מגיעה בקרוב מאוד.',
+        desc: 'אנו משלימים כעת את החיבור למפעילי הסלולר ומבצעים בדיקות פנימיות. הזמנת eSIM לקהל הרחב ב-tamayo.com טרם נפתחה — השאירו אימייל ונעדכן אתכם מיד עם ההשקה.',
+        placeholder: 'הזינו כתובת אימייל...',
+        btn: 'עדכנו אותי',
+        success: 'נרשמתם בהצלחה! נשלח לכם אימייל ברגע ש-Tamayo eSIM יעלה לאוויר.',
+        stat1: 'מדינות ואזורים',
+        stat2: 'מפעילות מקומיות מובילות',
+        stat3_val: '3 שנ׳',
+        stat3: 'קבלת QR מיידית',
+        rights: 'כל הזכויות שמורות.',
+        contact: 'יצירת קשר:'
       }
     };
 
-    // -------------------------------------------------------------------------
-    // 3. DESTINATIONS CATALOG (LOCAL, REGIONAL, GLOBAL)
-    // -------------------------------------------------------------------------
-    const DESTINATIONS = [
-      // LOCAL DESTINATIONS
-      {
-        id: 'jp',
-        category: 'local',
-        flag: '🇯🇵',
-        nameZh: '日本',
-        nameEn: 'Japan',
-        regionTagZh: '东亚热门',
-        regionTagEn: 'East Asia',
-        speed: '5G / 4G',
-        carriers: ['KDDI (au)', 'SoftBank'],
-        multiplier: 1.0,
-        coverageCount: 1,
-        countriesZh: ['日本全境（含东京、大阪、北海道、冲绳等）'],
-        countriesEn: ['All Japan (Tokyo, Osaka, Hokkaido, Okinawa, etc.)']
-      },
-      {
-        id: 'kr',
-        category: 'local',
-        flag: '🇰🇷',
-        nameZh: '韩国',
-        nameEn: 'South Korea',
-        regionTagZh: '东亚热门',
-        regionTagEn: 'East Asia',
-        speed: '5G / 4G',
-        carriers: ['SK Telecom', 'KT Olleh'],
-        multiplier: 1.05,
-        coverageCount: 1,
-        countriesZh: ['韩国全境（含首尔、釜山、济州岛等）'],
-        countriesEn: ['All South Korea (Seoul, Busan, Jeju Island, etc.)']
-      },
-      {
-        id: 'us',
-        category: 'local',
-        flag: '🇺🇸',
-        nameZh: '美国',
-        nameEn: 'United States',
-        regionTagZh: '北美热门',
-        regionTagEn: 'North America',
-        speed: '5G / 4G',
-        carriers: ['AT&T', 'T-Mobile'],
-        multiplier: 1.15,
-        coverageCount: 1,
-        countriesZh: ['美国本土 50 州及夏威夷'],
-        countriesEn: ['All 50 US States including Hawaii']
-      },
-      {
-        id: 'th',
-        category: 'local',
-        flag: '🇹🇭',
-        nameZh: '泰国',
-        nameEn: 'Thailand',
-        regionTagZh: '东南亚热门',
-        regionTagEn: 'Southeast Asia',
-        speed: '5G / 4G',
-        carriers: ['AIS', 'TrueMove H'],
-        multiplier: 0.85,
-        coverageCount: 1,
-        countriesZh: ['泰国全境（含曼谷、普吉岛、清迈、苏梅岛）'],
-        countriesEn: ['All Thailand (Bangkok, Phuket, Chiang Mai, Koh Samui)']
-      },
-      {
-        id: 'sg',
-        category: 'local',
-        flag: '🇸🇬',
-        nameZh: '新加坡',
-        nameEn: 'Singapore',
-        regionTagZh: '东南亚枢纽',
-        regionTagEn: 'Southeast Asia',
-        speed: '5G / 4G',
-        carriers: ['Singtel', 'StarHub'],
-        multiplier: 0.95,
-        coverageCount: 1,
-        countriesZh: ['新加坡全境'],
-        countriesEn: ['All Singapore']
-      },
-      {
-        id: 'hkmo',
-        category: 'local',
-        flag: '🇭🇰',
-        nameZh: '中国香港 / 澳门',
-        nameEn: 'Hong Kong & Macau',
-        regionTagZh: '大湾区直连',
-        regionTagEn: 'Greater Bay Area',
-        speed: '5G / 4G',
-        carriers: ['CSL', '3HK', 'CTM'],
-        multiplier: 0.75,
-        coverageCount: 2,
-        countriesZh: ['中国香港特别行政区', '中国澳门特别行政区'],
-        countriesEn: ['Hong Kong SAR', 'Macau SAR']
-      },
-      {
-        id: 'tw',
-        category: 'local',
-        flag: '🇹🇼',
-        nameZh: '中国台湾',
-        nameEn: 'Taiwan',
-        regionTagZh: '东亚热门',
-        regionTagEn: 'East Asia',
-        speed: '5G / 4G',
-        carriers: ['中华电信 Chunghwa', '台湾大哥大'],
-        multiplier: 0.88,
-        coverageCount: 1,
-        countriesZh: ['中国台湾全境（含台北、高雄、花莲、垦丁）'],
-        countriesEn: ['All Taiwan (Taipei, Kaohsiung, Hualien, Kenting)']
-      },
-      {
-        id: 'uk',
-        category: 'local',
-        flag: '🇬🇧',
-        nameZh: '英国',
-        nameEn: 'United Kingdom',
-        regionTagZh: '欧洲热门',
-        regionTagEn: 'Europe',
-        speed: '5G / 4G',
-        carriers: ['EE', 'Vodafone UK', 'Three'],
-        multiplier: 1.15,
-        coverageCount: 1,
-        countriesZh: ['英格兰、苏格兰、威尔士、北爱尔兰'],
-        countriesEn: ['England, Scotland, Wales, Northern Ireland']
-      },
-      {
-        id: 'fr',
-        category: 'local',
-        flag: '🇫🇷',
-        nameZh: '法国',
-        nameEn: 'France',
-        regionTagZh: '欧洲热门',
-        regionTagEn: 'Europe',
-        speed: '5G / 4G',
-        carriers: ['Orange France', 'Bouygues Telecom'],
-        multiplier: 1.15,
-        coverageCount: 1,
-        countriesZh: ['法国本土及摩纳哥'],
-        countriesEn: ['Metropolitan France & Monaco']
-      },
-      {
-        id: 'au',
-        category: 'local',
-        flag: '🇦🇺',
-        nameZh: '澳大利亚',
-        nameEn: 'Australia',
-        regionTagZh: '大洋洲',
-        regionTagEn: 'Oceania',
-        speed: '5G / 4G',
-        carriers: ['Telstra', 'Optus'],
-        multiplier: 1.2,
-        coverageCount: 1,
-        countriesZh: ['悉尼、墨尔本、布里斯班、珀斯及全澳'],
-        countriesEn: ['Sydney, Melbourne, Brisbane, Perth & All Australia']
-      },
-      {
-        id: 'my',
-        category: 'local',
-        flag: '🇲🇾',
-        nameZh: '马来西亚',
-        nameEn: 'Malaysia',
-        regionTagZh: '东南亚',
-        regionTagEn: 'Southeast Asia',
-        speed: '5G / 4G',
-        carriers: ['CelcomDigi', 'Maxis'],
-        multiplier: 0.9,
-        coverageCount: 1,
-        countriesZh: ['吉隆坡、槟城、沙巴、兰卡威及全马'],
-        countriesEn: ['Kuala Lumpur, Penang, Sabah, Langkawi & All Malaysia']
-      },
-      {
-        id: 'vn',
-        category: 'local',
-        flag: '🇻🇳',
-        nameZh: '越南',
-        nameEn: 'Vietnam',
-        regionTagZh: '东南亚',
-        regionTagEn: 'Southeast Asia',
-        speed: '4G / 5G',
-        carriers: ['Viettel', 'Vinaphone'],
-        multiplier: 0.88,
-        coverageCount: 1,
-        countriesZh: ['胡志明市、河内、岘港、芽庄、富国岛'],
-        countriesEn: ['Ho Chi Minh City, Hanoi, Da Nang, Nha Trang, Phu Quoc']
-      },
-
-      // REGIONAL DESTINATIONS
-      {
-        id: 'eu39',
-        category: 'regional',
-        flag: '🇪🇺',
-        nameZh: '欧洲 39 国畅游通',
-        nameEn: 'Europe 39 Countries',
-        regionTagZh: '跨国无缝切换',
-        regionTagEn: 'Multi-Country Seamless',
-        speed: '5G / 4G',
-        carriers: ['Vodafone', 'Orange', 'Telefónica', 'Deutsche Telekom'],
-        multiplier: 1.4,
-        coverageCount: 39,
-        countriesZh: ['英国', '法国', '德国', '意大利', '西班牙', '瑞士', '荷兰', '比利时', '奥地利', '希腊', '葡萄牙', '瑞典', '挪威', '丹麦', '芬兰', '爱尔兰', '波兰', '捷克', '匈牙利', '冰岛等 39 国'],
-        countriesEn: ['UK', 'France', 'Germany', 'Italy', 'Spain', 'Switzerland', 'Netherlands', 'Belgium', 'Austria', 'Greece', 'Portugal', 'Sweden', 'Norway', 'Denmark', 'Finland', 'Ireland', 'Poland', 'Czechia', 'Hungary', 'Iceland & 19 more']
-      },
-      {
-        id: 'apac16',
-        category: 'regional',
-        flag: '🌏',
-        nameZh: '亚太 16 国商务漫游',
-        nameEn: 'Asia-Pacific 16 Countries',
-        regionTagZh: '跨国无缝切换',
-        regionTagEn: 'Multi-Country Seamless',
-        speed: '5G / 4G',
-        carriers: ['Singtel', 'KDDI', 'SK Telecom', 'AIS', 'Telstra'],
-        multiplier: 1.5,
-        coverageCount: 16,
-        countriesZh: ['日本', '韩国', '新加坡', '泰国', '马来西亚', '越南', '印尼', '菲律宾', '柬埔寨', '中国香港', '中国澳门', '中国台湾', '澳大利亚', '新西兰', '印度', '斯里兰卡'],
-        countriesEn: ['Japan', 'South Korea', 'Singapore', 'Thailand', 'Malaysia', 'Vietnam', 'Indonesia', 'Philippines', 'Cambodia', 'Hong Kong', 'Macau', 'Taiwan', 'Australia', 'New Zealand', 'India', 'Sri Lanka']
-      },
-      {
-        id: 'na3',
-        category: 'regional',
-        flag: '🌎',
-        nameZh: '北美三国通（美/加/墨）',
-        nameEn: 'North America (US / CA / MX)',
-        regionTagZh: '北美全境覆盖',
-        regionTagEn: 'North America Coverage',
-        speed: '5G / 4G',
-        carriers: ['AT&T', 'T-Mobile', 'Bell Canada', 'Telcel'],
-        multiplier: 1.65,
-        coverageCount: 3,
-        countriesZh: ['美国（含夏威夷/阿拉斯加）', '加拿大', '墨西哥'],
-        countriesEn: ['United States (incl. Hawaii & Alaska)', 'Canada', 'Mexico']
-      },
-      {
-        id: 'sea8',
-        category: 'regional',
-        flag: '🌴',
-        nameZh: '东南亚 8 国度假通',
-        nameEn: 'Southeast Asia 8 Countries',
-        regionTagZh: '高性价比区域包',
-        regionTagEn: 'Best Value Regional',
-        speed: '5G / 4G',
-        carriers: ['AIS', 'Singtel', 'CelcomDigi', 'Viettel', 'Telkomsel'],
-        multiplier: 1.25,
-        coverageCount: 8,
-        countriesZh: ['新加坡', '泰国', '马来西亚', '越南', '印度尼西亚（巴厘岛）', '菲律宾', '柬埔寨', '老挝'],
-        countriesEn: ['Singapore', 'Thailand', 'Malaysia', 'Vietnam', 'Indonesia (Bali)', 'Philippines', 'Cambodia', 'Laos']
-      },
-      {
-        id: 'me12',
-        category: 'regional',
-        flag: '🕌',
-        nameZh: '中东海湾 12 国商旅通',
-        nameEn: 'Middle East & Gulf 12 Countries',
-        regionTagZh: '中东转机/商旅',
-        regionTagEn: 'Middle East Hub',
-        speed: '5G / 4G',
-        carriers: ['Etisalat (e&)', 'Ooredoo', 'STC', 'Zain'],
-        multiplier: 1.95,
-        coverageCount: 12,
-        countriesZh: ['阿联酋（迪拜/阿布扎比）', '沙特阿拉伯', '卡塔尔', '土耳其', '科威特', '巴林', '阿曼', '约旦', '以色列', '埃及', '摩洛哥', '突尼斯'],
-        countriesEn: ['UAE (Dubai/Abu Dhabi)', 'Saudi Arabia', 'Qatar', 'Turkey', 'Kuwait', 'Bahrain', 'Oman', 'Jordan', 'Israel', 'Egypt', 'Morocco', 'Tunisia']
-      },
-
-      // GLOBAL DESTINATIONS
-      {
-        id: 'global104',
-        category: 'global',
-        flag: '🌐',
-        nameZh: '全球 104 国环球通',
-        nameEn: 'Global 104 Countries Standard',
-        regionTagZh: '环球旅行首选',
-        regionTagEn: 'Worldwide Roaming',
-        speed: '5G / 4G',
-        carriers: ['Global Tier-1 Multi-IMSI Partners'],
-        multiplier: 2.35,
-        coverageCount: 104,
-        countriesZh: ['覆盖亚洲、欧洲、北美洲、大洋洲、中东及南美洲 104 个主流国家与地区（含中美日韩英法德澳新加泰等）'],
-        countriesEn: ['Covers 104 major countries across Asia, Europe, North America, Oceania, Middle East & South America']
-      },
-      {
-        id: 'global138',
-        category: 'global',
-        flag: '🛰️',
-        nameZh: '全球 138 国旗舰商旅版',
-        nameEn: 'Global 138 Countries Pro',
-        regionTagZh: '全疆域极速漫游',
-        regionTagEn: 'Ultimate Global Coverage',
-        speed: '5G / 4G',
-        carriers: ['Priority Global Tier-1 Roaming Hub'],
-        multiplier: 2.95,
-        coverageCount: 138,
-        countriesZh: ['覆盖全球 138 个国家与地区，额外包含南美、非洲核心商旅国家及海岛度假胜地，自动优选当地最强信号'],
-        countriesEn: ['Covers 138 countries worldwide including South America, key African business hubs, and island destinations']
-      }
-    ];
-
-    // -------------------------------------------------------------------------
-    // 4. PLAN TEMPLATES (FIXED DATA vs DAILY UNLIMITED DATA)
-    // -------------------------------------------------------------------------
-    const PLAN_TEMPLATES = {
-      fixed: [
-        { id: 'f1', gb: 1, days: 7, baseUsd: 3.90, badgeZh: '', badgeEn: '' },
-        { id: 'f3', gb: 3, days: 15, baseUsd: 7.90, badgeZh: '最受欢迎', badgeEn: 'Most Popular' },
-        { id: 'f5', gb: 5, days: 30, baseUsd: 11.90, badgeZh: '', badgeEn: '' },
-        { id: 'f10', gb: 10, days: 30, baseUsd: 18.90, badgeZh: '高性价比', badgeEn: 'Best Value' },
-        { id: 'f20', gb: 20, days: 30, baseUsd: 29.90, badgeZh: '重度流量', badgeEn: 'Heavy Data' }
-      ],
-      unlimited: [
-        { id: 'u1', days: 1, baseUsd: 3.50, badgeZh: '转机/短途', badgeEn: 'Transit' },
-        { id: 'u3', days: 3, baseUsd: 8.90, badgeZh: '', badgeEn: '' },
-        { id: 'u5', days: 5, baseUsd: 13.90, badgeZh: '短途首选', badgeEn: 'Short Trip' },
-        { id: 'u7', days: 7, baseUsd: 18.50, badgeZh: '最受欢迎', badgeEn: 'Most Popular' },
-        { id: 'u10', days: 10, baseUsd: 24.90, badgeZh: '深度游推荐', badgeEn: 'Extended Stay' }
-      ]
-    };
-
-    // -------------------------------------------------------------------------
-    // 5. DEVICE COMPATIBILITY DATABASE
-    // -------------------------------------------------------------------------
-    const COMPAT_MODELS = {
-      apple: [
-        { name: 'iPhone 16 / 16 Plus / 16 Pro / 16 Pro Max (国际版/港版/美版/日版)', status: 'ok', noteZh: '完美支持双 eSIM 同时待机（美版仅支持 eSIM）。', noteEn: 'Fully supports Dual eSIM active simultaneously.' },
-        { name: 'iPhone 15 / 14 / 13 / 12 系列 (国际版/港版/台版/美版/日版)', status: 'ok', noteZh: '完美支持 Tamayo eSIM，可与实体卡双卡并行。', noteEn: 'Fully compatible with Tamayo eSIM alongside your physical SIM.' },
-        { name: 'iPhone 11 / XS / XR / SE (2020 & 2022 国际版)', status: 'ok', noteZh: '支持安装多个 eSIM 配置文件并随时切换启用。', noteEn: 'Supports storing multiple eSIM profiles and switching anytime.' },
-        { name: 'iPhone 国行版 (中国大陆公开版双实体卡槽机型)', status: 'warn', noteZh: '注意：中国大陆官方发售的 iPhone（除部分 iPad 外）硬件移除了 eSIM 模块，仅支持双实体 Nano-SIM 卡，无法安装 eSIM。', noteEn: 'Note: Mainland China iPhone models with dual physical SIM slots do not have eSIM hardware enabled.' }
-      ],
-      samsung: [
-        { name: 'Galaxy S25 / S24 / S23 / S22 / S21 / S20 系列 (国际版)', status: 'ok', noteZh: '全系支持 eSIM，可在「SIM 卡管理器」中一键扫码添加。', noteEn: 'Fully compatible. Add easily under Settings → Connections → SIM Manager.' },
-        { name: 'Galaxy Z Fold 6 / 5 / 4 / 3 & Z Flip 6 / 5 / 4 / 3 (国际版)', status: 'ok', noteZh: '折叠屏国际版均支持 eSIM 跨境漫游。', noteEn: 'International foldable models fully support eSIM roaming.' },
-        { name: 'Galaxy 国行版 / 部分港版机型', status: 'warn', noteZh: '部分三星中国大陆版或特定运营商定制版未开放 eSIM 功能，请拨打 *#06# 确认是否有 EID。', noteEn: 'Some Mainland China or carrier-locked variants disable eSIM. Dial *#06# to verify EID.' }
-      ],
-      pixel: [
-        { name: 'Google Pixel 9 / 9 Pro / 9 Pro XL / 9 Pro Fold', status: 'ok', noteZh: '原生支持双 eSIM 并发与 5G 全球漫游。', noteEn: 'Natively supports Dual eSIM and 5G global roaming.' },
-        { name: 'Google Pixel 8 / 7 / 6 / 5 / 4 / 3a 系列 (无锁版)', status: 'ok', noteZh: '全系完美兼容 Tamayo eSIM。', noteEn: 'Fully compatible with Tamayo eSIM (unlocked devices).' }
-      ],
-      android: [
-        { name: 'Xiaomi 15 / 14 / 14 Pro / 13 / 13 Pro / 13T Pro (国际版)', status: 'ok', noteZh: '小米国际版（Global ROM）支持在「移动网络」中启用 eSIM。', noteEn: 'Xiaomi Global variants support eSIM in Mobile Network settings.' },
-        { name: 'OPPO Find X8 / X5 Pro / Reno 系列 (国际版)', status: 'ok', noteZh: '海外国际版支持 eSIM 配置文件下载。', noteEn: 'International OPPO flagship models support eSIM profiles.' },
-        { name: 'Sony Xperia 1 VI / 1 V / 5 V / 10 V (国际版)', status: 'ok', noteZh: '支持 eSIM 与实体卡双待。', noteEn: 'Supports eSIM + physical nano-SIM dual standby.' },
-        { name: '华为 / 小米 / vivo / OPPO 中国大陆国行版手机', status: 'warn', noteZh: '绝大多数中国大陆境内销售的安卓手机未内置海外通用 eSIM 芯片，请务必拨打 *#06# 检查是否存在 EID。', noteEn: 'Most Mainland China domestic Android phones lack eSIM hardware. Dial *#06# to check for an EID.' }
-      ]
-    };
-
-    // -------------------------------------------------------------------------
-    // 6. FAQ ITEMS
-    // -------------------------------------------------------------------------
-    const FAQ_LIST = [
-      {
-        qZh: '1. 什么时候安装 eSIM 最合适？有效期从什么时候开始算？',
-        aZh: '建议您在出发前 24 小时内（连接家庭或机场稳定 Wi-Fi 时）扫描二维码完成安装。安装本身不会消耗流量，也不会触发套餐计时；只有当您抵达目的地、开启 Tamayo eSIM 数据漫游并首次连接当地基站时，有效期才正式开始计算。',
-        qEn: '1. When should I install my eSIM, and when does the validity period start?',
-        aEn: 'We recommend installing your eSIM within 24 hours before departure while connected to stable Wi-Fi. Installation alone does not activate the plan; your validity period begins only when you arrive at your destination and connect to a supported local network.'
-      },
-      {
-        qZh: '2. 使用 Tamayo eSIM 时，我原来的手机号还能接听电话和收短信吗？',
-        aZh: '完全可以！eSIM 仅用于提供高速移动数据网络。您可以在手机设置中保留原实体 SIM 卡作为「默认语音通话号码」，同时将「蜂窝移动数据」切换为 Tamayo eSIM。这样您既能享受本地低价高速流量，又不会错过国内银行短信验证码或重要来电（建议关闭原卡的数据漫游以免产生额外费用）。',
-        qEn: '2. Can I still receive calls and SMS on my primary phone number?',
-        aEn: 'Yes! Your Tamayo eSIM handles mobile data while your primary SIM stays active for voice calls and SMS verification codes. Simply set Tamayo eSIM as your Cellular Data line and turn off Data Roaming on your primary SIM.'
-      },
-      {
-        qZh: '3. 支持开启手机个人热点（Hotspot）分享给笔记本电脑或同行伙伴吗？',
-        aZh: '支持！Tamayo 全系列定量流量套餐及每日无限流量套餐均开放个人热点共享功能，不限制连接设备数量。',
-        qEn: '3. Does Tamayo eSIM support Personal Hotspot / Tethering?',
-        aEn: 'Yes! All Tamayo fixed and daily unlimited plans fully support Personal Hotspot sharing with your laptop, tablet, or travel companions.'
-      },
-      {
-        qZh: '4. 如果行程取消或手机不支持，可以退款吗？',
-        aZh: '可以。只要您的 eSIM 尚未扫描安装且未激活使用，自购买之日起 30 天内联系 support@tamayo.com 即可申请 100% 全额原路退款。',
-        qEn: '4. What is your refund policy if my trip changes?',
-        aEn: 'We offer a 100% full refund within 30 days of purchase for any uninstalled and unused eSIM. Simply contact support@tamayo.com with your order ID.'
-      },
-      {
-        qZh: '5. 扫描二维码时提示「无法添加蜂窝号码」或二维码失效怎么办？',
-        aZh: '每个 eSIM 二维码仅限绑定一台设备，请勿重复扫描。如遇网络波动导致扫码超时，您可在「我的 eSIM」抽屉中复制 SM-DP+ 服务器地址与激活码，选择「手动输入详细信息」完成安装，或随时联系 24/7 客服处理。',
-        qEn: '5. What if scanning the QR code fails or times out?',
-        aEn: 'Each eSIM QR code can only be installed once on a single device. If camera scanning fails due to Wi-Fi hiccups, open "My eSIMs", copy the SM-DP+ Address and Activation Code, and select "Enter Details Manually" on your phone.'
-      }
-    ];
-
-    // -------------------------------------------------------------------------
-    // 7. APPLICATION STATE & PERSISTENCE
-    // -------------------------------------------------------------------------
-    const STATE = {
-      lang: 'zh',
-      currency: 'CNY',
-      activeTab: 'local',
-      searchQuery: '',
-      selectedDest: null,
-      planType: 'fixed', // 'fixed' | 'unlimited'
-      selectedPlanIdx: 1, // default to 2nd option (3GB / 15 days - Most Popular)
-      checkoutState: 'select', // 'select' | 'processing' | 'fulfilled'
-      customerEmail: '',
-      paymentMethod: 'Apple Pay / Card',
-      lastFulfilledOrder: null,
-      orders: []
-    };
-
-    // Load saved orders from localStorage
-    function loadSavedOrders() {
-      try {
-        const raw = localStorage.getItem('tamayo_esim_orders_v1');
-        if (raw) {
-          STATE.orders = JSON.parse(raw);
-        }
-      } catch (e) {
-        STATE.orders = [];
-      }
-      updateOrderBadge();
+    function toggleLangMenu(event) {
+      event.stopPropagation();
+      document.getElementById('lang-dropdown').classList.toggle('hidden');
     }
 
-    function saveOrdersToStorage() {
-      try {
-        localStorage.setItem('tamayo_esim_orders_v1', JSON.stringify(STATE.orders));
-      } catch (e) {
-        // Ignore storage quota issues in restricted environments
-      }
-      updateOrderBadge();
-    }
+    function setLanguage(lang) {
+      const t = translations[lang] || translations.en;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+      document.getElementById('current-lang-label').textContent = t.label;
+      document.getElementById('email-input').placeholder = t.placeholder;
 
-    function updateOrderBadge() {
-      const badge = document.getElementById('orderBadgeCount');
-      if (!badge) return;
-      if (STATE.orders.length > 0) {
-        badge.textContent = STATE.orders.length;
-        badge.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
-      }
-    }
-
-    // -------------------------------------------------------------------------
-    // 8. LANGUAGE & CURRENCY SWITCHERS
-    // -------------------------------------------------------------------------
-    function toggleLanguage() {
-      STATE.lang = STATE.lang === 'zh' ? 'en' : 'zh';
-      document.documentElement.lang = STATE.lang === 'zh' ? 'zh-CN' : 'en';
-      document.getElementById('langLabel').textContent = STATE.lang === 'zh' ? 'EN' : '中文';
-      applyTranslations();
-      renderDestinations();
-      evaluateCompatibility();
-      renderFAQs();
-      if (STATE.selectedDest) {
-        renderPlanModal();
-      }
-      renderOrdersDrawer();
-    }
-
-    function changeCurrency(newCurrency) {
-      STATE.currency = newCurrency;
-      renderDestinations();
-      if (STATE.selectedDest) {
-        renderPlanModal();
-      }
-      renderOrdersDrawer();
-    }
-
-    function applyTranslations() {
-      const dict = I18N[STATE.lang];
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (dict[key]) {
-          el.textContent = dict[key];
-        }
+        if (t[key]) el.textContent = t[key];
       });
-      const searchInput = document.getElementById('heroSearchInput');
-      if (searchInput) {
-        searchInput.placeholder = dict.heroSearchPlaceholder;
-      }
-    }
 
-    // -------------------------------------------------------------------------
-    // 9. SEARCH & DESTINATION STOREFRONT RENDERING
-    // -------------------------------------------------------------------------
-    function setActiveTab(tab) {
-      STATE.activeTab = tab;
-      ['local', 'regional', 'global'].forEach(t => {
-        const btn = document.getElementById(`tab-${t}`);
-        if (!btn) return;
-        if (t === tab) {
-          btn.className = 'px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer bg-white text-navy-900 shadow-xs';
-        } else {
-          btn.className = 'px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all whitespace-nowrap cursor-pointer text-slate-600 hover:text-navy-900';
-        }
+      document.querySelectorAll('.lang-option').forEach(btn => {
+        const isSelected = btn.getAttribute('data-lang') === lang;
+        btn.classList.toggle('text-teal-300', isSelected);
+        btn.classList.toggle('font-semibold', isSelected);
+        btn.classList.toggle('text-slate-300', !isSelected);
+        btn.querySelector('.check-icon').classList.toggle('hidden', !isSelected);
       });
-      renderDestinations();
+
+      document.getElementById('lang-dropdown').classList.add('hidden');
     }
 
-    function handleSearchInput(query) {
-      STATE.searchQuery = query.trim();
-      const clearBtn = document.getElementById('clearSearchBtn');
-      const dropdown = document.getElementById('searchAutocomplete');
-
-      if (STATE.searchQuery.length > 0) {
-        clearBtn.classList.remove('hidden');
-        const matches = filterDestinationsAll(STATE.searchQuery);
-        renderAutocompleteDropdown(matches);
-      } else {
-        clearBtn.classList.add('hidden');
-        dropdown.classList.add('hidden');
-      }
-      renderDestinations();
-    }
-
-    function clearSearch() {
-      STATE.searchQuery = '';
-      const input = document.getElementById('heroSearchInput');
-      if (input) input.value = '';
-      document.getElementById('clearSearchBtn').classList.add('hidden');
-      document.getElementById('searchAutocomplete').classList.add('hidden');
-      renderDestinations();
-    }
-
-    function filterDestinationsAll(q) {
-      const lower = q.toLowerCase();
-      return DESTINATIONS.filter(d => {
-        const matchName = d.nameZh.toLowerCase().includes(lower) || d.nameEn.toLowerCase().includes(lower);
-        const matchCountries = d.countriesZh.some(c => c.toLowerCase().includes(lower)) ||
-                               d.countriesEn.some(c => c.toLowerCase().includes(lower));
-        const matchCarriers = d.carriers.some(c => c.toLowerCase().includes(lower));
-        return matchName || matchCountries || matchCarriers;
-      });
-    }
-
-    function renderAutocompleteDropdown(matches) {
-      const dropdown = document.getElementById('searchAutocomplete');
-      const dict = I18N[STATE.lang];
-      if (!matches.length) {
-        dropdown.innerHTML = `
-          <div class="px-5 py-4 text-sm text-slate-500">
-            ${STATE.lang === 'zh' ? '未找到匹配的国家或地区，您可以尝试查看「全球104国」套餐。' : 'No exact match found. Try our Global 104 Countries plan!'}
-          </div>
-        `;
-        dropdown.classList.remove('hidden');
-        return;
-      }
-
-      dropdown.innerHTML = matches.slice(0, 6).map(dest => {
-        const name = STATE.lang === 'zh' ? dest.nameZh : dest.nameEn;
-        const startPrice = formatPrice(PLAN_TEMPLATES.fixed[0].baseUsd * dest.multiplier);
-        const covText = dest.coverageCount > 1
-          ? `${dest.coverageCount} ${dict.countriesCovered}`
-          : dict.singleCountry;
-        return `
-          <button onclick="selectAutocompleteItem('${dest.id}')"
-            class="w-full px-5 py-3.5 hover:bg-teal-50/70 flex items-center justify-between transition text-left cursor-pointer">
-            <div class="flex items-center gap-3">
-              <span class="text-2xl">${dest.flag}</span>
-              <div>
-                <div class="text-sm font-bold text-navy-900">${name}</div>
-                <div class="text-xs text-slate-500">${covText} · ${dest.carriers.slice(0, 2).join(' / ')}</div>
-              </div>
-            </div>
-            <div class="text-right">
-              <span class="text-xs text-slate-400 block">${dict.fromPrice}</span>
-              <span class="text-sm font-extrabold text-teal-700">${startPrice}</span>
-            </div>
-          </button>
-        `;
-      }).join('');
-      dropdown.classList.remove('hidden');
-    }
-
-    function selectAutocompleteItem(destId) {
-      document.getElementById('searchAutocomplete').classList.add('hidden');
-      openPlanModal(destId);
-    }
-
-    // Close autocomplete when clicking outside
     document.addEventListener('click', (e) => {
-      const input = document.getElementById('heroSearchInput');
-      const dropdown = document.getElementById('searchAutocomplete');
-      if (input && dropdown && !input.contains(e.target) && !dropdown.contains(e.target)) {
-        dropdown.classList.add('hidden');
+      const wrapper = document.getElementById('lang-menu-wrapper');
+      if (wrapper && !wrapper.contains(e.target)) {
+        document.getElementById('lang-dropdown').classList.add('hidden');
       }
     });
 
-    function renderDestinations() {
-      const grid = document.getElementById('destinationsGrid');
-      const statusBanner = document.getElementById('searchFilterStatus');
-      const statusText = document.getElementById('searchFilterText');
-      const dict = I18N[STATE.lang];
-
-      let list = [];
-      if (STATE.searchQuery) {
-        list = filterDestinationsAll(STATE.searchQuery);
-        statusBanner.classList.remove('hidden');
-        statusText.textContent = STATE.lang === 'zh'
-          ? `搜索 “${STATE.searchQuery}” 共找到 ${list.length} 个可用套餐`
-          : `Showing ${list.length} destination(s) matching "${STATE.searchQuery}"`;
-      } else {
-        statusBanner.classList.add('hidden');
-        list = DESTINATIONS.filter(d => d.category === STATE.activeTab);
-      }
-
-      if (list.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full bg-white rounded-3xl p-10 text-center border border-slate-200">
-            <p class="text-slate-600 font-semibold mb-4">${STATE.lang === 'zh' ? '未找到匹配的目的地，推荐选择全球通套餐' : 'No matching destination found. Check out our Global plans!'}</p>
-            <button onclick="openPlanModal('global104')" class="px-5 py-2.5 rounded-xl bg-teal-600 text-white font-bold text-sm hover:bg-teal-700 transition cursor-pointer">
-              ${STATE.lang === 'zh' ? '查看全球 104 国套餐' : 'View Global 104 Plan'}
-            </button>
-          </div>
-        `;
-        return;
-      }
-
-      grid.innerHTML = list.map(dest => {
-        const name = STATE.lang === 'zh' ? dest.nameZh : dest.nameEn;
-        const regionTag = STATE.lang === 'zh' ? dest.regionTagZh : dest.regionTagEn;
-        const startPrice = formatPrice(PLAN_TEMPLATES.fixed[0].baseUsd * dest.multiplier);
-        const coverageLabel = dest.coverageCount > 1
-          ? `${dest.coverageCount} ${dict.countriesCovered}`
-          : dict.singleCountry;
-
-        return `
-          <div onclick="openPlanModal('${dest.id}')"
-            class="group bg-white rounded-3xl p-5 border border-slate-200/90 hover:border-teal-500/70 shadow-card hover:shadow-soft transition-all duration-200 hover:-translate-y-1 flex flex-col justify-between cursor-pointer">
-            
-            <div>
-              <!-- Top Row: Flag + Speed Badge -->
-              <div class="flex items-start justify-between gap-2 mb-4">
-                <div class="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-3xl shadow-2xs group-hover:scale-105 transition-transform">
-                  ${dest.flag}
-                </div>
-                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 border border-teal-200/70 text-[11px] font-extrabold">
-                  <svg class="w-3 h-3 text-teal-600" fill="currentColor" viewBox="0 0 20 20">
-                    <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd" />
-                  </svg>
-                  ${dest.speed}
-                </span>
-              </div>
-
-              <!-- Title & Coverage -->
-              <h3 class="text-lg font-extrabold text-navy-900 group-hover:text-teal-700 transition-colors">${name}</h3>
-              <p class="text-xs font-medium text-slate-500 mt-1 flex items-center gap-1.5">
-                <span>${coverageLabel}</span>
-                <span class="text-slate-300">•</span>
-                <span class="text-slate-400 truncate">${regionTag}</span>
-              </p>
-
-              <!-- Carrier Pills -->
-              <div class="mt-3 flex flex-wrap gap-1.5">
-                ${dest.carriers.slice(0, 2).map(c => `
-                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${c}</span>
-                `).join('')}
-              </div>
-            </div>
-
-            <!-- Bottom Price & Action -->
-            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between">
-              <div>
-                <span class="text-[11px] font-semibold text-slate-400 uppercase block">${dict.fromPrice}</span>
-                <span class="text-xl font-extrabold text-navy-900">${startPrice}</span>
-              </div>
-              <span class="inline-flex items-center gap-1 px-3.5 py-2 rounded-xl bg-slate-100 group-hover:bg-teal-600 text-navy-900 group-hover:text-white text-xs font-bold transition-colors">
-                <span>${dict.viewPlans}</span>
-                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
-              </span>
-            </div>
-
-          </div>
-        `;
-      }).join('');
+    function handleSubscribe(e) {
+      e.preventDefault();
+      document.getElementById('waitlist-form').classList.add('hidden');
+      document.getElementById('waitlist-success').classList.remove('hidden');
     }
-
-    // -------------------------------------------------------------------------
-    // 10. INTERACTIVE PLAN SELECTOR MODAL & INSTANT QR FULFILLMENT
-    // -------------------------------------------------------------------------
-    function openPlanModal(destId) {
-      const dest = DESTINATIONS.find(d => d.id === destId);
-      if (!dest) return;
-      STATE.selectedDest = dest;
-      STATE.planType = 'fixed';
-      STATE.selectedPlanIdx = 1; // Highlight 3GB/15D popular plan by default
-      STATE.checkoutState = 'select';
-      STATE.lastFulfilledOrder = null;
-
-      renderPlanModal();
-      const backdrop = document.getElementById('planModalBackdrop');
-      backdrop.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closePlanModal() {
-      document.getElementById('planModalBackdrop').classList.add('hidden');
-      document.body.style.overflow = '';
-      STATE.selectedDest = null;
-    }
-
-    function closePlanModalOnBackdrop(e) {
-      if (e.target.id === 'planModalBackdrop') {
-        closePlanModal();
-      }
-    }
-
-    function switchModalPlanType(type) {
-      STATE.planType = type;
-      STATE.selectedPlanIdx = type === 'fixed' ? 1 : 3; // Default to popular option
-      renderPlanModal();
-    }
-
-    function selectModalPlanOption(idx) {
-      STATE.selectedPlanIdx = idx;
-      renderPlanModal();
-    }
-
-    function selectPaymentMethod(method) {
-      STATE.paymentMethod = method;
-      renderPlanModal();
-    }
-
-    function renderPlanModal() {
-      const dest = STATE.selectedDest;
-      if (!dest) return;
-      const container = document.getElementById('planModalContent');
-      const dict = I18N[STATE.lang];
-      const destName = STATE.lang === 'zh' ? dest.nameZh : dest.nameEn;
-      const countriesList = STATE.lang === 'zh' ? dest.countriesZh : dest.countriesEn;
-
-      // State C: Instant Fulfillment View (QR Code + Activation Parameters)
-      if (STATE.checkoutState === 'fulfilled' && STATE.lastFulfilledOrder) {
-        const order = STATE.lastFulfilledOrder;
-        container.innerHTML = `
-          <!-- Top Success Header -->
-          <div class="px-6 py-5 bg-gradient-to-r from-teal-600 to-cyan-600 text-white flex items-center justify-between shrink-0">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
-                <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-              </div>
-              <div>
-                <h3 class="text-base sm:text-lg font-extrabold">${dict.modalSuccessTitle}</h3>
-                <p class="text-xs text-teal-100">${order.orderId} · ${order.email}</p>
-              </div>
-            </div>
-            <button onclick="closePlanModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">
-              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-
-          <!-- Activation Card Body -->
-          <div class="p-6 overflow-y-auto space-y-5">
-            <p class="text-xs sm:text-sm text-slate-600 bg-teal-50 border border-teal-200 rounded-xl px-4 py-3 font-medium">
-              ${dict.modalSuccessSub}
-            </p>
-
-            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 flex flex-col sm:flex-row items-center gap-6">
-              <!-- Generated Deterministic SVG QR Code -->
-              <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs shrink-0 flex flex-col items-center">
-                ${generateEsimQrSvg(order.lpaString, 152)}
-                <span class="text-[10px] font-mono font-bold text-slate-400 mt-2">SCAN TO INSTALL</span>
-              </div>
-
-              <!-- Plan & Manual LPA Parameters -->
-              <div class="w-full space-y-3 text-left">
-                <div class="flex items-center gap-2">
-                  <span class="text-2xl">${order.flag}</span>
-                  <div>
-                    <div class="text-base font-extrabold text-navy-900">${STATE.lang === 'zh' ? order.destNameZh : order.destNameEn}</div>
-                    <div class="text-xs font-bold text-teal-700">${STATE.lang === 'zh' ? order.planLabelZh : order.planLabelEn}</div>
-                  </div>
-                </div>
-
-                <div>
-                  <label class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">${dict.modalSmdpLabel}</label>
-                  <div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2">
-                    <code class="text-xs font-mono text-slate-800 truncate">${order.smdpAddress}</code>
-                    <button onclick="copyTextToClipboard('${order.smdpAddress}')" class="shrink-0 text-xs font-bold text-teal-600 hover:text-teal-800 px-2 py-1 rounded-lg bg-teal-50 cursor-pointer">
-                      ${dict.modalCopyBtn}
-                    </button>
-                  </div>
-                </div>
-
-                <div>
-                  <label class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-1">${dict.modalCodeLabel}</label>
-                  <div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2">
-                    <code class="text-xs font-mono text-slate-800 truncate">${order.activationCode}</code>
-                    <button onclick="copyTextToClipboard('${order.activationCode}')" class="shrink-0 text-xs font-bold text-teal-600 hover:text-teal-800 px-2 py-1 rounded-lg bg-teal-50 cursor-pointer">
-                      ${dict.modalCopyBtn}
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="flex flex-col sm:flex-row gap-3 pt-2">
-              <button onclick="closePlanModal(); openOrdersDrawer();"
-                class="flex-1 py-3.5 px-5 rounded-xl bg-navy-900 hover:bg-slate-800 text-white font-bold text-sm transition cursor-pointer">
-                ${dict.modalViewDrawerBtn}
-              </button>
-              <button onclick="closePlanModal()"
-                class="py-3.5 px-6 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition cursor-pointer">
-                ${STATE.lang === 'zh' ? '完成' : 'Done'}
-              </button>
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      // State A & B: Plan Selection & Checkout View
-      const plans = PLAN_TEMPLATES[STATE.planType];
-      const activePlan = plans[STATE.selectedPlanIdx] || plans[0];
-      const finalPriceUsd = activePlan.baseUsd * dest.multiplier;
-      const formattedTotal = formatPrice(finalPriceUsd);
-
-      container.innerHTML = `
-        <!-- Modal Header -->
-        <div class="px-6 py-4 sm:py-5 border-b border-slate-200 flex items-center justify-between bg-slate-50 shrink-0">
-          <div class="flex items-center gap-3">
-            <span class="text-3xl">${dest.flag}</span>
-            <div>
-              <div class="flex items-center gap-2">
-                <h3 class="text-lg sm:text-xl font-extrabold text-navy-900">${destName} eSIM</h3>
-                <span class="px-2 py-0.5 rounded-md bg-teal-100 text-teal-800 text-[11px] font-extrabold">${dest.speed}</span>
-              </div>
-              <p class="text-xs text-slate-500 mt-0.5">
-                ${dict.modalCarriers}: <strong class="text-slate-700">${dest.carriers.join(' / ')}</strong> · ${dict.modalHotspot}
-              </p>
-            </div>
-          </div>
-          <button onclick="closePlanModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200/70 transition cursor-pointer">
-            <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-
-        <!-- Scrollable Modal Body -->
-        <div class="p-6 overflow-y-auto space-y-6">
-          
-          <!-- Plan Type Toggle: Fixed Data vs Daily Unlimited -->
-          <div>
-            <div class="grid grid-cols-2 p-1.5 rounded-2xl bg-slate-100 border border-slate-200">
-              <button onclick="switchModalPlanType('fixed')"
-                class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer ${STATE.planType === 'fixed' ? 'bg-white text-navy-900 shadow-xs' : 'text-slate-600 hover:text-navy-900'}">
-                ${dict.modalFixedTab}
-              </button>
-              <button onclick="switchModalPlanType('unlimited')"
-                class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer ${STATE.planType === 'unlimited' ? 'bg-white text-navy-900 shadow-xs' : 'text-slate-600 hover:text-navy-900'}">
-                ${dict.modalUnlimitedTab}
-              </button>
-            </div>
-            ${STATE.planType === 'unlimited' ? `
-              <p class="mt-2.5 text-xs text-cyan-800 bg-cyan-50 border border-cyan-200/80 rounded-xl px-3.5 py-2.5 font-medium">
-                ⚡ ${dict.modalUnlimitedNote}
-              </p>
-            ` : ''}
-          </div>
-
-          <!-- Plan Option Cards -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            ${plans.map((p, idx) => {
-              const isSelected = idx === STATE.selectedPlanIdx;
-              const priceUsd = p.baseUsd * dest.multiplier;
-              const priceStr = formatPrice(priceUsd);
-              const badge = STATE.lang === 'zh' ? p.badgeZh : p.badgeEn;
-
-              const titleText = STATE.planType === 'fixed'
-                ? `${p.gb} GB`
-                : (STATE.lang === 'zh' ? `${p.days} 天无限流量` : `${p.days} Days Unlimited`);
-
-              const subText = STATE.planType === 'fixed'
-                ? `${p.days} ${dict.daysUnit}`
-                : dict.unlimitedDailyBadge;
-
-              const unitCalc = STATE.planType === 'fixed'
-                ? `${formatPrice(priceUsd / p.gb)} ${dict.perGb}`
-                : `${formatPrice(priceUsd / p.days)} ${dict.perDay}`;
-
-              return `
-                <div onclick="selectModalPlanOption(${idx})"
-                  class="relative rounded-2xl p-4 border-2 transition-all cursor-pointer flex items-center justify-between ${isSelected ? 'border-teal-600 bg-teal-50/40 shadow-xs' : 'border-slate-200 hover:border-slate-300 bg-white'}">
-                  
-                  ${badge ? `
-                    <span class="absolute -top-2.5 left-3.5 px-2 py-0.5 rounded-full bg-teal-600 text-white text-[10px] font-extrabold tracking-wide">
-                      ${badge}
-                    </span>
-                  ` : ''}
-
-                  <div class="flex items-center gap-3">
-                    <div class="w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${isSelected ? 'border-teal-600' : 'border-slate-300'}">
-                      ${isSelected ? '<div class="w-2.5 h-2.5 rounded-full bg-teal-600"></div>' : ''}
-                    </div>
-                    <div>
-                      <div class="text-base font-extrabold text-navy-900">${titleText}</div>
-                      <div class="text-xs font-medium text-slate-500">${subText}</div>
-                    </div>
-                  </div>
-
-                  <div class="text-right">
-                    <div class="text-lg font-extrabold text-navy-900">${priceStr}</div>
-                    <div class="text-[11px] font-semibold text-teal-700">${unitCalc}</div>
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-
-          <!-- Coverage Countries Accordion/Box (Helpful for Regional/Global) -->
-          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/80">
-            <div class="text-xs font-bold text-slate-700 mb-1.5 flex items-center justify-between">
-              <span>📍 ${dict.modalCoverageList} (${dest.coverageCount})</span>
-              <span class="text-teal-700 font-semibold">APN: globaldata</span>
-            </div>
-            <p class="text-xs text-slate-500 leading-relaxed max-h-20 overflow-y-auto">
-              ${countriesList.join('、')}
-            </p>
-          </div>
-
-          <!-- Simulated Instant Checkout Form -->
-          <div class="border-t border-slate-200 pt-5 space-y-4">
-            <div>
-              <label for="checkoutEmailInput" class="block text-xs font-bold text-slate-700 mb-1.5">
-                ${dict.modalEmailLabel} <span class="text-rose-500">*</span>
-              </label>
-              <input
-                id="checkoutEmailInput"
-                type="email"
-                value="${STATE.customerEmail}"
-                oninput="STATE.customerEmail = this.value"
-                placeholder="${dict.modalEmailPlaceholder}"
-                class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-medium text-navy-900 focus:outline-none focus:ring-2 focus:ring-teal-500"
-              />
-            </div>
-
-            <!-- Payment Method Selector Pills -->
-            <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1.5">${dict.modalPayMethod}</label>
-              <div class="grid grid-cols-3 gap-2">
-                ${['Apple Pay / Card', 'Alipay 支付宝', 'WeChat Pay'].map(pm => {
-                  const active = STATE.paymentMethod === pm;
-                  return `
-                    <button type="button" onclick="selectPaymentMethod('${pm}')"
-                      class="py-2.5 px-2 rounded-xl border text-xs font-bold transition cursor-pointer truncate ${active ? 'border-navy-900 bg-navy-900 text-white' : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'}">
-                      ${pm}
-                    </button>
-                  `;
-                }).join('')}
-              </div>
-            </div>
-
-            <!-- Pay & Fulfill CTA Button -->
-            <button onclick="processSimulatedCheckout()"
-              ${STATE.checkoutState === 'processing' ? 'disabled' : ''}
-              class="w-full py-4 px-6 rounded-2xl bg-teal-600 hover:bg-teal-700 disabled:bg-slate-400 text-white font-extrabold text-sm sm:text-base shadow-glow transition flex items-center justify-center gap-2.5 cursor-pointer">
-              ${STATE.checkoutState === 'processing'
-                ? `<svg class="animate-spin h-5 w-5 text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg><span>${dict.modalProcessing}</span>`
-                : `<span>${dict.modalPayBtn} · ${formattedTotal}</span>`
-              }
-            </button>
-          </div>
-
-        </div>
-      `;
-    }
-
-    function processSimulatedCheckout() {
-      const dict = I18N[STATE.lang];
-      const email = (STATE.customerEmail || '').trim();
-      if (!email || !email.includes('@') || !email.includes('.')) {
-        showToast(dict.modalInvalidEmail, 'error');
-        const input = document.getElementById('checkoutEmailInput');
-        if (input) input.focus();
-        return;
-      }
-
-      STATE.checkoutState = 'processing';
-      renderPlanModal();
-
-      // Simulate fast 900ms SM-DP+ eSIM profile provisioning
-      setTimeout(() => {
-        const dest = STATE.selectedDest;
-        const plan = PLAN_TEMPLATES[STATE.planType][STATE.selectedPlanIdx];
-        const randomHex = Math.random().toString(36).substring(2, 10).toUpperCase() + Math.random().toString(36).substring(2, 8).toUpperCase();
-        const orderId = 'TMY-' + Math.floor(100000 + Math.random() * 900000);
-        const smdpAddress = 'rsp.tamayo.com';
-        const activationCode = `TMY-${dest.id.toUpperCase()}-${randomHex}`;
-        const lpaString = `LPA:1$${smdpAddress}$${activationCode}`;
-
-        const planLabelZh = STATE.planType === 'fixed'
-          ? `${plan.gb}GB / ${plan.days}天有效期`
-          : `每日无限流量（1GB高速） / ${plan.days}天`;
-        const planLabelEn = STATE.planType === 'fixed'
-          ? `${plan.gb}GB / ${plan.days} Days`
-          : `Daily Unlimited (1GB High-Speed) / ${plan.days} Days`;
-
-        const newOrder = {
-          orderId,
-          createdAt: new Date().toLocaleDateString(),
-          email,
-          destId: dest.id,
-          flag: dest.flag,
-          destNameZh: dest.nameZh,
-          destNameEn: dest.nameEn,
-          planLabelZh,
-          planLabelEn,
-          priceUsd: plan.baseUsd * dest.multiplier,
-          smdpAddress,
-          activationCode,
-          lpaString,
-          status: 'Ready to Install'
-        };
-
-        STATE.orders.unshift(newOrder);
-        saveOrdersToStorage();
-        STATE.lastFulfilledOrder = newOrder;
-        STATE.checkoutState = 'fulfilled';
-        renderPlanModal();
-      }, 900);
-    }
-
-    // -------------------------------------------------------------------------
-    // 11. DETERMINISTIC SVG QR CODE GENERATOR
-    // -------------------------------------------------------------------------
-    function generateEsimQrSvg(seedText, size = 140) {
-      const modules = 25;
-      let hash = 2166136261;
-      for (let i = 0; i < seedText.length; i++) {
-        hash ^= seedText.charCodeAt(i);
-        hash = Math.imul(hash, 16777619);
-      }
-
-      const isFinder = (r, c) => {
-        if (r < 7 && c < 7) return true;
-        if (r < 7 && c >= modules - 7) return true;
-        if (r >= modules - 7 && c < 7) return true;
-        return false;
-      };
-
-      const finderPixel = (r, c) => {
-        const lr = r < 7 ? r : r - (modules - 7);
-        const lc = c < 7 ? c : c - (modules - 7);
-        if (lr === 0 || lr === 6 || lc === 0 || lc === 6) return true;
-        if (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4) return true;
-        return false;
-      };
-
-      let rects = '';
-      for (let r = 0; r < modules; r++) {
-        for (let c = 0; c < modules; c++) {
-          let filled = false;
-          if (isFinder(r, c)) {
-            filled = finderPixel(r, c);
-          } else {
-            // Deterministic pseudo-random bit per cell
-            const cellHash = Math.abs(Math.imul(hash ^ (r * 31 + c * 17), 2654435761));
-            filled = (cellHash % 100) < 46;
-          }
-          if (filled) {
-            rects += `<rect x="${c}" y="${r}" width="1" height="1" fill="#0F172A" />`;
-          }
-        }
-      }
-
-      return `
-        <svg width="${size}" height="${size}" viewBox="0 0 ${modules} ${modules}" shape-rendering="crispEdges" class="rounded-lg">
-          <rect width="${modules}" height="${modules}" fill="#FFFFFF" />
-          ${rects}
-        </svg>
-      `;
-    }
-
-    // -------------------------------------------------------------------------
-    // 12. "MY ESIM" ORDERS DRAWER
-    // -------------------------------------------------------------------------
-    function openOrdersDrawer() {
-      renderOrdersDrawer();
-      document.getElementById('ordersDrawerBackdrop').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-
-    function closeOrdersDrawer() {
-      document.getElementById('ordersDrawerBackdrop').classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-
-    function renderOrdersDrawer() {
-      const body = document.getElementById('ordersDrawerBody');
-      const dict = I18N[STATE.lang];
-      if (!body) return;
-
-      if (STATE.orders.length === 0) {
-        body.innerHTML = `
-          <div class="bg-white rounded-3xl p-8 border border-slate-200 text-center my-8">
-            <div class="w-14 h-14 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mx-auto mb-4">
-              <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
-              </svg>
-            </div>
-            <h4 class="text-base font-extrabold text-navy-900 mb-2">${dict.drawerEmptyTitle}</h4>
-            <p class="text-xs text-slate-500 leading-relaxed mb-6">${dict.drawerEmptyDesc}</p>
-            <button onclick="closeOrdersDrawer(); document.getElementById('storefront').scrollIntoView({behavior:'smooth'});"
-              class="w-full py-3 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm transition cursor-pointer">
-              ${dict.drawerBrowseBtn}
-            </button>
-          </div>
-        `;
-        return;
-      }
-
-      body.innerHTML = STATE.orders.map(order => {
-        const destName = STATE.lang === 'zh' ? order.destNameZh : order.destNameEn;
-        const planLabel = STATE.lang === 'zh' ? order.planLabelZh : order.planLabelEn;
-        return `
-          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs space-y-4">
-            <div class="flex items-start justify-between gap-2">
-              <div class="flex items-center gap-3">
-                <span class="text-2xl">${order.flag}</span>
-                <div>
-                  <div class="text-sm font-extrabold text-navy-900">${destName}</div>
-                  <div class="text-xs font-semibold text-teal-700">${planLabel}</div>
-                </div>
-              </div>
-              <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-bold">
-                ${STATE.lang === 'zh' ? '待安装' : 'Ready'}
-              </span>
-            </div>
-
-            <div class="flex items-center gap-4 bg-slate-50 p-3 rounded-xl border border-slate-200/80">
-              <div class="bg-white p-2 rounded-xl border border-slate-200 shrink-0">
-                ${generateEsimQrSvg(order.lpaString, 92)}
-              </div>
-              <div class="min-w-0 flex-1 space-y-2">
-                <div>
-                  <span class="text-[10px] font-bold text-slate-400 uppercase block">SM-DP+</span>
-                  <div class="flex items-center justify-between gap-1">
-                    <code class="text-[11px] font-mono text-slate-800 truncate">${order.smdpAddress}</code>
-                    <button onclick="copyTextToClipboard('${order.smdpAddress}')" class="text-[11px] font-bold text-teal-600 hover:underline shrink-0 cursor-pointer">${dict.modalCopyBtn}</button>
-                  </div>
-                </div>
-                <div>
-                  <span class="text-[10px] font-bold text-slate-400 uppercase block">Activation Code</span>
-                  <div class="flex items-center justify-between gap-1">
-                    <code class="text-[11px] font-mono text-slate-800 truncate">${order.activationCode}</code>
-                    <button onclick="copyTextToClipboard('${order.activationCode}')" class="text-[11px] font-bold text-teal-600 hover:underline shrink-0 cursor-pointer">${dict.modalCopyBtn}</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-slate-100">
-              <span>${order.orderId} · ${order.createdAt}</span>
-              <span class="font-bold text-slate-700">${formatPrice(order.priceUsd)}</span>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // -------------------------------------------------------------------------
-    // 13. DEVICE COMPATIBILITY CHECKER LOGIC
-    // -------------------------------------------------------------------------
-    function updateCompatModels() {
-      const brand = document.getElementById('compatBrandSelect').value;
-      const modelSelect = document.getElementById('compatModelSelect');
-      const models = COMPAT_MODELS[brand] || [];
-      modelSelect.innerHTML = models.map((m, idx) => `<option value="${idx}">${m.name}</option>`).join('');
-      evaluateCompatibility();
-    }
-
-    function evaluateCompatibility() {
-      const brand = document.getElementById('compatBrandSelect').value;
-      const idx = parseInt(document.getElementById('compatModelSelect').value || '0', 10);
-      const item = (COMPAT_MODELS[brand] || [])[idx];
-      const box = document.getElementById('compatResultBox');
-      if (!item || !box) return;
-
-      const note = STATE.lang === 'zh' ? item.noteZh : item.noteEn;
-      if (item.status === 'ok') {
-        box.className = 'rounded-2xl p-4 border border-emerald-200 bg-emerald-50/80 text-emerald-950 transition-all';
-        box.innerHTML = `
-          <div class="flex items-start gap-3">
-            <div class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
-              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-            </div>
-            <div>
-              <div class="text-sm font-extrabold text-emerald-900">
-                ${STATE.lang === 'zh' ? '完全支持 Tamayo eSIM' : 'Fully Compatible with Tamayo eSIM'}
-              </div>
-              <p class="text-xs text-emerald-800 mt-1 leading-relaxed">${note}</p>
-            </div>
-          </div>
-        `;
-      } else {
-        box.className = 'rounded-2xl p-4 border border-amber-300 bg-amber-50 text-amber-950 transition-all';
-        box.innerHTML = `
-          <div class="flex items-start gap-3">
-            <div class="w-6 h-6 rounded-full bg-amber-500 text-white flex items-center justify-center shrink-0 mt-0.5 font-extrabold text-xs">
-              !
-            </div>
-            <div>
-              <div class="text-sm font-extrabold text-amber-900">
-                ${STATE.lang === 'zh' ? '需确认版本与 EID 状态' : 'Requires Version & EID Verification'}
-              </div>
-              <p class="text-xs text-amber-800 mt-1 leading-relaxed">${note}</p>
-            </div>
-          </div>
-        `;
-      }
-    }
-
-    // -------------------------------------------------------------------------
-    // 14. FAQ ACCORDION RENDERING
-    // -------------------------------------------------------------------------
-    function renderFAQs() {
-      const container = document.getElementById('faqContainer');
-      if (!container) return;
-      container.innerHTML = FAQ_LIST.map((item, idx) => {
-        const q = STATE.lang === 'zh' ? item.qZh : item.qEn;
-        const a = STATE.lang === 'zh' ? item.aZh : item.aEn;
-        return `
-          <details class="group bg-slate-50 hover:bg-slate-100/70 rounded-2xl border border-slate-200/90 transition-colors" ${idx === 0 ? 'open' : ''}>
-            <summary class="list-none flex items-center justify-between gap-4 px-5 py-4 cursor-pointer font-bold text-sm sm:text-base text-navy-900">
-              <span>${q}</span>
-              <span class="w-7 h-7 rounded-full bg-white border border-slate-200 flex items-center justify-center shrink-0 text-slate-500 group-open:rotate-180 transition-transform">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                </svg>
-              </span>
-            </summary>
-            <div class="px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-200/50">
-              ${a}
-            </div>
-          </details>
-        `;
-      }).join('');
-    }
-
-    // -------------------------------------------------------------------------
-    // 15. CLIPBOARD UTILITY (IFRAME-SAFE document.execCommand('copy')) & TOAST
-    // -------------------------------------------------------------------------
-    function copyTextToClipboard(text) {
-      const dict = I18N[STATE.lang];
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast(`${dict.modalCopiedToast}: ${text}`, 'success');
-      } catch (err) {
-        showToast(text, 'success');
-      }
-      document.body.removeChild(textarea);
-    }
-
-    function showToast(message, type = 'success') {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      const bgClass = type === 'error'
-        ? 'bg-rose-600 text-white'
-        : 'bg-navy-900 text-white border border-slate-700';
-
-      toast.className = `pointer-events-auto animate-modal px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2.5 max-w-sm ${bgClass}`;
-      toast.innerHTML = `
-        <span class="w-2 h-2 rounded-full ${type === 'error' ? 'bg-white' : 'bg-teal-400'} shrink-0"></span>
-        <span class="truncate">${message}</span>
-      `;
-      container.appendChild(toast);
-
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transition = 'opacity 0.25s ease';
-        setTimeout(() => toast.remove(), 260);
-      }, 2800);
-    }
-
-    // -------------------------------------------------------------------------
-    // 16. INITIALIZATION ON DOM LOAD
-    // -------------------------------------------------------------------------
-    window.addEventListener('DOMContentLoaded', () => {
-      loadSavedOrders();
-      applyTranslations();
-      renderDestinations();
-      updateCompatModels();
-      renderFAQs();
-    });
   </script>
 </body>
 </html>
