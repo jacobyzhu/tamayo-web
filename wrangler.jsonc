@@ -1,0 +1,15 @@
+{
+  "name": "tamayo-web",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "."
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tamayo-db",
+      "database_id": "b4e2ad38-f643-4bec-95d1-1ab42e095026"
+    }
+  ]
+}
