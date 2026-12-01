@@ -1,396 +1,82 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tamayo — Launching Soon</title>
-  <!-- 浏览器标签页专属矢量图标 -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Cpath d='M12 14h20v40H22V24H12V14z' fill='%2314B8A6'/%3E%3Cpath d='M22 54c0-5.5 4.5-10 10-10v10H22z' fill='%2338BDF8'/%3E%3Cpath d='M36 30a8 8 0 0 1 8 8h-8v-8z' fill='%2338BDF8'/%3E%3Cpath d='M36 22a16 16 0 0 1 16 16h-4.5A11.5 11.5 0 0 0 36 26.5V22z' fill='%2338BDF8'/%3E%3Cpath d='M36 14a24 24 0 0 1 24 24h-4.5A19.5 19.5 0 0 0 36 18.5V14z' fill='%2314B8A6'/%3E%3C/svg%3E" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Plus Jakarta Sans"', '"Noto Sans SC"', '"Noto Sans Hebrew"', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            navy: { 900: '#0F172A', 800: '#1E293B' },
-            teal: { 500: '#14B8A6', 600: '#0D9488' }
-          }
-        }
-      }
-    };
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tamayo.com is available</title>
+<meta name="description" content="The premium domain tamayo.com is available for acquisition. Secure transfer via escrow.">
+<meta property="og:title" content="tamayo.com is available">
+<meta property="og:description" content="The premium domain tamayo.com is available for acquisition.">
+<style>
+  :root {
+    --bg: #f6f1ea; --ink: #1d1a16; --muted: #6b6259; --accent: #c2410c; --line: #e3d9cc; --card: #fffaf4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #15120f; --ink: #f3ece3; --muted: #a89c8f; --accent: #fb923c; --line: #2e2822; --card: #1d1915; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh; display: flex; flex-direction: column;
+    background: var(--bg); color: var(--ink);
+    font: 16px/1.6 ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    padding: 0 20px;
+  }
+  main { flex: 1; width: 100%; max-width: 720px; margin: 0 auto; padding: 12vh 0 48px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif; font-weight: 400;
+    font-size: clamp(56px, 14vw, 120px); line-height: 1; margin: 0; letter-spacing: -.02em;
+  }
+  h1 span { color: var(--accent); }
+  .lede { font-size: clamp(18px, 3vw, 22px); margin: 24px 0 32px; max-width: 32em; }
+  .cta {
+    display: inline-block; background: var(--ink); color: var(--bg); text-decoration: none;
+    padding: 14px 28px; border-radius: 999px; font-weight: 600;
+  }
+  .cta:hover { background: var(--accent); color: #fff; }
+  .contact { color: var(--muted); margin: 14px 0 0; font-size: 15px; }
+  .contact strong { color: var(--ink); font-weight: 600; user-select: all; }
+  .facts {
+    list-style: none; padding: 0; margin: 56px 0 0;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px;
+    background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+  }
+  .facts li { background: var(--card); padding: 20px; }
+  .facts b { display: block; font-family: Georgia, serif; font-weight: 400; font-size: 28px; }
+  .facts span { color: var(--muted); font-size: 14px; }
+  .how { margin-top: 40px; color: var(--muted); font-size: 15px; }
+  .how h2 { font-size: 15px; color: var(--ink); margin: 0 0 6px; }
+  .how p { margin: 0 0 18px; }
+  .es { border-top: 1px solid var(--line); padding-top: 20px; margin-top: 32px; color: var(--muted); font-size: 15px; }
+  footer { max-width: 720px; width: 100%; margin: 0 auto; padding: 24px 0 32px; font-size: 13px; color: var(--muted); }
+  footer a { color: inherit; }
+</style>
 </head>
-<body class="min-h-screen bg-slate-950 text-white flex flex-col justify-between relative overflow-x-hidden selection:bg-teal-500 selection:text-white">
-  <!-- 背景装饰光晕 -->
-  <div class="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[680px] h-[420px] rounded-full bg-teal-500/15 blur-[120px]"></div>
+<body>
+<main>
+  <p class="eyebrow">Premium .com domain</p>
+  <h1>tamayo<span>.com</span></h1>
+  <p class="lede">This domain is available for acquisition. Serious inquiries are welcome.</p>
 
-  <!-- 顶部导航栏：新版极简 Tamayo 矢量 LOGO -->
-  <header class="relative z-20 max-w-5xl w-full mx-auto px-6 py-6 flex items-center justify-between">
-    <a href="/" class="inline-flex items-center gap-3.5 group" dir="ltr" aria-label="Tamayo Home">
-      <svg class="w-10 h-10 shrink-0 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- 左侧几何 T 主干 -->
-        <path d="M8 10H31V54H19.5V21.5H8V10Z" fill="#14B8A6"/>
-        <!-- T 底部圆弧切角 -->
-        <path d="M19.5 54C19.5 47.6487 24.6487 42.5 31 42.5V54H19.5Z" fill="#38BDF8"/>
-        <!-- 右侧三层无线信号弧线 -->
-        <path d="M35.5 29C40.4706 29 44.5 33.0294 44.5 38H35.5V29Z" fill="#38BDF8"/>
-        <path d="M35.5 19.5C45.7173 19.5 54 27.7827 54 38H49C49 30.5442 42.9558 24.5 35.5 24.5V19.5Z" fill="#38BDF8"/>
-        <path d="M35.5 10C50.964 10 63.5 22.536 63.5 38H58.5C58.5 25.2975 48.2025 15 35.5 15V10Z" fill="#14B8A6"/>
-      </svg>
-      <span class="text-2xl font-extrabold tracking-tight text-white leading-none">Tamayo</span>
-    </a>
+  <a class="cta" href="mailto:sales@tamayo.com?subject=Inquiry%20about%20tamayo.com">Make an offer</a>
+  <p class="contact">Or write to <strong>sales@tamayo.com</strong></p>
 
-    <!-- 多语言切换下拉菜单 -->
-    <div class="relative" id="lang-menu-wrapper">
-      <button
-        type="button"
-        onclick="toggleLangMenu(event)"
-        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm font-medium text-slate-200 transition cursor-pointer"
-        aria-label="Select Language"
-      >
-        <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <circle cx="12" cy="12" r="10"></circle>
-          <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-        </svg>
-        <span id="current-lang-label">English</span>
-        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-        </svg>
-      </button>
+  <ul class="facts">
+    <li><b>1996</b><span>Registered since</span></li>
+    <li><b>6</b><span>Letters, easy to say and spell</span></li>
+    <li><b>.com</b><span>The original top-level domain</span></li>
+  </ul>
 
-      <div
-        id="lang-dropdown"
-        class="hidden absolute end-0 mt-2 w-40 rounded-xl bg-slate-900 border border-slate-700/80 shadow-2xl py-1.5 z-30"
-      >
-        <button type="button" onclick="setLanguage('en')" class="lang-option w-full px-4 py-2 text-start text-sm hover:bg-white/5 flex items-center justify-between text-teal-300 font-semibold" data-lang="en">
-          <span>English</span>
-          <span class="check-icon text-teal-400">✓</span>
-        </button>
-        <button type="button" onclick="setLanguage('es')" class="lang-option w-full px-4 py-2 text-start text-sm hover:bg-white/5 flex items-center justify-between text-slate-300" data-lang="es">
-          <span>Español</span>
-          <span class="check-icon hidden text-teal-400">✓</span>
-        </button>
-        <button type="button" onclick="setLanguage('zh')" class="lang-option w-full px-4 py-2 text-start text-sm hover:bg-white/5 flex items-center justify-between text-slate-300" data-lang="zh">
-          <span>中文</span>
-          <span class="check-icon hidden text-teal-400">✓</span>
-        </button>
-        <button type="button" onclick="setLanguage('he')" class="lang-option w-full px-4 py-2 text-start text-sm hover:bg-white/5 flex items-center justify-between text-slate-300" data-lang="he">
-          <span>עברית</span>
-          <span class="check-icon hidden text-teal-400">✓</span>
-        </button>
-      </div>
-    </div>
-  </header>
+  <section class="how">
+    <h2>Secure transfer</h2>
+    <p>Payment is held by a licensed escrow service (such as Escrow.com) and released only after the domain is in your account.</p>
+    <h2>Payment plans</h2>
+    <p>Installment options can be discussed for qualified buyers.</p>
+  </section>
 
-  <!-- 主体内容区 -->
-  <main class="relative z-10 max-w-2xl w-full mx-auto px-6 py-12 text-center">
-    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-500/10 border border-teal-500/25 text-teal-300 text-xs font-semibold tracking-wide mb-8">
-      <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
-      <span data-i18n="badge">LAUNCHING SOON · SYSTEM TESTING</span>
-    </div>
-
-    <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight mb-5">
-      <span data-i18n="h1_1">Global Travel Data,</span><br />
-      <span class="bg-gradient-to-r from-teal-400 to-cyan-300 bg-clip-text text-transparent" data-i18n="h1_2">Arriving Very Soon.</span>
-    </h1>
-
-    <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-10 max-w-xl mx-auto" data-i18n="desc">
-      We are currently finalizing carrier integrations and running private tests. Public eSIM ordering on tamayo.com is not open yet—leave your email below to get notified at launch.
-    </p>
-
-    <!-- 上线提醒订阅框（已连接 Cloudflare D1 接口） -->
-    <form id="waitlist-form" onsubmit="handleSubscribe(event)" class="max-w-md mx-auto flex flex-col sm:flex-row gap-3 mb-3">
-      <input
-        id="email-input"
-        type="email"
-        required
-        placeholder="Enter your email address..."
-        class="flex-1 px-4 py-3.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-white placeholder-slate-400 focus:outline-none focus:border-teal-500 text-sm"
-      />
-      <button id="submit-btn" type="submit" class="px-6 py-3.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-semibold text-sm shadow-lg shadow-teal-600/25 transition cursor-pointer whitespace-nowrap">
-        <span data-i18n="btn">Notify Me</span>
-      </button>
-    </form>
-
-    <!-- 隐私同意提示 -->
-    <p id="privacy-hint" class="text-xs text-slate-400 max-w-md mx-auto mb-4">
-      <span data-i18n="privacy_note">By subscribing, you agree to receive a launch alert in accordance with our</span>
-      <button type="button" onclick="openPrivacyModal()" class="text-teal-400 hover:text-teal-300 underline underline-offset-2 cursor-pointer" data-i18n="privacy_link">Privacy Policy</button>.
-    </p>
-
-    <!-- 错误提示 -->
-    <div id="waitlist-error" class="hidden max-w-md mx-auto p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-200 text-sm mb-4"></div>
-
-    <!-- 订阅成功提示 -->
-    <div id="waitlist-success" class="hidden max-w-md mx-auto p-4 rounded-xl bg-teal-500/15 border border-teal-500/30 text-teal-200 text-sm mb-4">
-      <span data-i18n="success">
-        You're on the list! We'll email you as soon as Tamayo goes live.
-      </span>
-    </div>
-
-    <!-- 核心特性标签 -->
-    <div class="mt-12 pt-8 border-t border-slate-800/80 grid grid-cols-3 gap-4 text-center">
-      <div>
-        <div class="text-lg sm:text-xl font-bold text-white" dir="ltr">190+</div>
-        <div class="text-xs text-slate-400 mt-1" data-i18n="stat1">Countries & Regions</div>
-      </div>
-      <div>
-        <div class="text-lg sm:text-xl font-bold text-white" dir="ltr">5G / 4G</div>
-        <div class="text-xs text-slate-400 mt-1" data-i18n="stat2">Tier-1 Local Carriers</div>
-      </div>
-      <div>
-        <div class="text-lg sm:text-xl font-bold text-white" data-i18n="stat3_val">3 Sec</div>
-        <div class="text-xs text-slate-400 mt-1" data-i18n="stat3">Instant QR Delivery</div>
-      </div>
-    </div>
-  </main>
-
-  <!-- 底部版权与隐私条款入口 -->
-  <footer class="relative z-10 max-w-5xl w-full mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 border-t border-slate-900">
-    <span><span dir="ltr">© 2026 Tamayo (tamayo.com).</span> <span data-i18n="rights">All rights reserved.</span></span>
-    <div class="flex items-center gap-5">
-      <button type="button" onclick="openPrivacyModal()" class="text-slate-400 hover:text-teal-400 transition cursor-pointer" data-i18n="privacy_link">Privacy Policy</button>
-      <span><span data-i18n="contact">Contact:</span> <span dir="ltr" class="text-slate-400">support@tamayo.com</span></span>
-    </div>
-  </footer>
-
-  <!-- 隐私条款弹窗 (Modal) -->
-  <div id="privacy-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm" onclick="if(event.target===this) closePrivacyModal()">
-    <div class="bg-slate-900 border border-slate-700/80 rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl text-start max-h-[85vh] flex flex-col">
-      <div class="flex items-center justify-between pb-4 border-b border-slate-800">
-        <h2 class="text-lg font-bold text-white" data-i18n="pp_title">Privacy Policy</h2>
-        <button type="button" onclick="closePrivacyModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition cursor-pointer" aria-label="Close">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
-        </button>
-      </div>
-      <div id="pp-body" class="py-4 overflow-y-auto space-y-3.5 text-sm text-slate-300 leading-relaxed"></div>
-      <div class="pt-4 border-t border-slate-800 flex justify-end">
-        <button type="button" onclick="closePrivacyModal()" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-sm font-semibold transition cursor-pointer" data-i18n="pp_close">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const translations = {
-      en: {
-        label: 'English',
-        dir: 'ltr',
-        badge: 'LAUNCHING SOON · SYSTEM TESTING',
-        h1_1: 'Global Travel Data,',
-        h1_2: 'Arriving Very Soon.',
-        desc: 'We are currently finalizing carrier integrations and running private tests. Public eSIM ordering on tamayo.com is not open yet—leave your email below to get notified at launch.',
-        placeholder: 'Enter your email address...',
-        btn: 'Notify Me',
-        privacy_note: 'By subscribing, you agree to receive a launch alert in accordance with our',
-        privacy_link: 'Privacy Policy',
-        success: "You're on the list! We'll email you as soon as Tamayo goes live.",
-        err_invalid: 'Please enter a valid email address.',
-        err_server: 'Unable to save right now. Please try again later.',
-        stat1: 'Countries & Regions',
-        stat2: 'Tier-1 Local Carriers',
-        stat3_val: '3 Sec',
-        stat3: 'Instant QR Delivery',
-        rights: 'All rights reserved.',
-        contact: 'Contact:',
-        pp_title: 'Privacy Policy',
-        pp_close: 'Close',
-        pp_html: `
-          <p class="text-xs text-slate-400">Last Updated: November 2026</p>
-          <p><strong class="text-white">1. Data We Collect:</strong> During our pre-launch testing phase on <strong>tamayo.com</strong>, we only collect the email address and preferred language you voluntarily submit via our launch notification form.</p>
-          <p><strong class="text-white">2. How We Use Your Data:</strong> Your email address is used strictly to send a one-time notification when Tamayo eSIM services officially launch. We do not sell, rent, or trade your personal information to third parties.</p>
-          <p><strong class="text-white">3. Storage & Security:</strong> Subscriber records are securely stored on Cloudflare's encrypted database infrastructure with restricted administrative access.</p>
-          <p><strong class="text-white">4. Your Rights & Unsubscribe:</strong> You may request access to, correction of, or permanent deletion of your email address at any time by contacting us at <span class="text-teal-400">support@tamayo.com</span>.</p>
-        `
-      },
-      es: {
-        label: 'Español',
-        dir: 'ltr',
-        badge: 'PRÓXIMAMENTE · PRUEBAS DEL SISTEMA',
-        h1_1: 'Datos móviles globales,',
-        h1_2: 'muy pronto disponibles.',
-        desc: 'Estamos finalizando la integración con operadores y realizando pruebas privadas. La compra pública de eSIM en tamayo.com aún no está abierta; deja tu correo para avisarte en el lanzamiento.',
-        placeholder: 'Ingresa tu correo electrónico...',
-        btn: 'Notificarme',
-        privacy_note: 'Al suscribirte, aceptas recibir un aviso de lanzamiento según nuestra',
-        privacy_link: 'Política de Privacidad',
-        success: '¡Ya estás en la lista! Te enviaremos un correo en cuanto Tamayo esté disponible.',
-        err_invalid: 'Por favor, ingresa un correo electrónico válido.',
-        err_server: 'No se pudo guardar en este momento. Inténtalo más tarde.',
-        stat1: 'Países y regiones',
-        stat2: 'Operadores locales líderes',
-        stat3_val: '3 Seg',
-        stat3: 'Entrega QR instantánea',
-        rights: 'Todos los derechos reservados.',
-        contact: 'Contacto:',
-        pp_title: 'Política de Privacidad',
-        pp_close: 'Cerrar',
-        pp_html: `
-          <p class="text-xs text-slate-400">Última actualización: Noviembre de 2026</p>
-          <p><strong class="text-white">1. Datos que recopilamos:</strong> Durante la fase previa al lanzamiento en <strong>tamayo.com</strong>, solo recopilamos la dirección de correo electrónico y el idioma preferido que nos proporcionas voluntariamente.</p>
-          <p><strong class="text-white">2. Uso de los datos:</strong> Tu correo se utilizará exclusivamente para enviarte una notificación cuando Tamayo eSIM inicie operaciones oficiales. Nunca vendemos ni compartimos tus datos con terceros.</p>
-          <p><strong class="text-white">3. Almacenamiento y seguridad:</strong> Los registros se almacenan de forma segura en la infraestructura cifrada de Cloudflare.</p>
-          <p><strong class="text-white">4. Tus derechos:</strong> Puedes solicitar la eliminación permanente de tu correo en cualquier momento escribiendo a <span class="text-teal-400">support@tamayo.com</span>.</p>
-        `
-      },
-      zh: {
-        label: '中文',
-        dir: 'ltr',
-        badge: '即将正式上线 · 系统内测中',
-        h1_1: '全球旅行高速流量，',
-        h1_2: '即将正式开启。',
-        desc: '我们正在进行全球运营商网络联调与系统内测，tamayo.com 暂未对外开放下单。留下您的邮箱，正式上线时我们将第一时间通知您。',
-        placeholder: '请输入您的邮箱地址...',
-        btn: '上线通知我',
-        privacy_note: '点击订阅即表示您同意我们依据',
-        privacy_link: '隐私条款',
-        success: '登记成功！Tamayo 正式上线后我们会第一时间通过邮件通知您。',
-        err_invalid: '请输入有效的邮箱地址。',
-        err_server: '暂时无法保存，请稍后再试。',
-        stat1: '覆盖国家与地区',
-        stat2: '当地一线原生网络',
-        stat3_val: '3 秒',
-        stat3: '扫码即刻激活',
-        rights: '保留所有权利。',
-        contact: '联系邮箱：',
-        pp_title: '隐私条款 (Privacy Policy)',
-        pp_close: '关闭',
-        pp_html: `
-          <p class="text-xs text-slate-400">最后更新日期：2026 年 11 月</p>
-          <p><strong class="text-white">1. 我们收集的信息：</strong>在 <strong>tamayo.com</strong> 预热内测期间，我们仅收集您通过页面订阅框主动提交的电子邮箱地址及当前选择的界面语言。</p>
-          <p><strong class="text-white">2. 信息用途：</strong>您的邮箱仅用于在 Tamayo eSIM 正式对外上线时向您发送上线提醒邮件。我们绝不会向任何第三方出售、出租或共享您的个人邮箱信息。</p>
-          <p><strong class="text-white">3. 数据存储与安全：</strong>所有订阅邮箱均加密存储于 Cloudflare 全球云端数据库基础设施中，并受到严格的访问权限保护。</p>
-          <p><strong class="text-white">4. 您的权利与退订：</strong>您随时可以通过发送邮件至 <span class="text-teal-400">support@tamayo.com</span> 要求查询、修改或永久删除您的邮箱记录。</p>
-        `
-      },
-      he: {
-        label: 'עברית',
-        dir: 'rtl',
-        badge: 'בקרוב · בבדיקות מערכת',
-        h1_1: 'גלישה גלובלית למטיילים,',
-        h1_2: 'מגיעה בקרוב מאוד.',
-        desc: 'אנו משלימים כעת את החיבור למפעילי הסלולר ומבצעים בדיקות פנימיות. הזמנת eSIM לקהל הרחב ב-tamayo.com טרם נפתחה — השאירו אימייל ונעדכן אתכם מיד עם ההשקה.',
-        placeholder: 'הזינו כתובת אימייל...',
-        btn: 'עדכנו אותי',
-        privacy_note: 'בהרשמה הנכם מסכימים לקבלת עדכון השקה בהתאם ל-',
-        privacy_link: 'מדיניות הפרטיות',
-        success: 'נרשמתם בהצלחה! נשלח לכם אימייל ברגע ש-Tamayo יעלה לאוויר.',
-        err_invalid: 'אנא הזינו כתובת אימייל תקינה.',
-        err_server: 'לא ניתן לשמור כרגע. אנא נסו שוב מאוחר יותר.',
-        stat1: 'מדינות ואזורים',
-        stat2: 'מפעילות מקומיות מובילות',
-        stat3_val: '3 שנ׳',
-        stat3: 'קבלת QR מיידית',
-        rights: 'כל הזכויות שמורות.',
-        contact: 'יצירת קשר:',
-        pp_title: 'מדיניות פרטיות',
-        pp_close: 'סגור',
-        pp_html: `
-          <p class="text-xs text-slate-400">עודכן לאחרונה: נובמבר 2026</p>
-          <p><strong class="text-white">1. המידע שאנו אוספים:</strong> בתקופת ההרצה ב-<strong>tamayo.com</strong>, אנו אוספים אך ורק את כתובת האימייל והשפה המועדפת שתמסרו מרצונכם בטופס ההרשמה.</p>
-          <p><strong class="text-white">2. שימוש במידע:</strong> כתובת האימייל תשמש אך ורק לשליחת הודעה עם השקת שירותי Tamayo eSIM. איננו מוכרים או משתפים מידע אישי עם צדדים שלישיים.</p>
-          <p><strong class="text-white">3. אבטחת מידע:</strong> הנתונים נשמרים בצורה מאובטחת בתשתית מסד הנתונים המוצפנת של Cloudflare.</p>
-          <p><strong class="text-white">4. הזכויות שלכם:</strong> ניתן לבקש מחיקה מלאה של כתובת האימייל בכל עת באמצעות פנייה לכתובת <span class="text-teal-400">support@tamayo.com</span>.</p>
-        `
-      }
-    };
-
-    let currentLang = 'en';
-
-    function toggleLangMenu(event) {
-      event.stopPropagation();
-      document.getElementById('lang-dropdown').classList.toggle('hidden');
-    }
-
-    function setLanguage(lang) {
-      currentLang = translations[lang] ? lang : 'en';
-      const t = translations[currentLang];
-      document.documentElement.lang = currentLang;
-      document.documentElement.dir = t.dir;
-      document.getElementById('current-lang-label').textContent = t.label;
-      document.getElementById('email-input').placeholder = t.placeholder;
-      document.getElementById('pp-body').innerHTML = t.pp_html;
-
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (t[key]) el.textContent = t[key];
-      });
-
-      document.querySelectorAll('.lang-option').forEach(btn => {
-        const isSelected = btn.getAttribute('data-lang') === currentLang;
-        btn.classList.toggle('text-teal-300', isSelected);
-        btn.classList.toggle('font-semibold', isSelected);
-        btn.classList.toggle('text-slate-300', !isSelected);
-        btn.querySelector('.check-icon').classList.toggle('hidden', !isSelected);
-      });
-
-      document.getElementById('lang-dropdown').classList.add('hidden');
-    }
-
-    function openPrivacyModal() {
-      document.getElementById('pp-body').innerHTML = translations[currentLang].pp_html;
-      document.getElementById('privacy-modal').classList.remove('hidden');
-    }
-
-    function closePrivacyModal() {
-      document.getElementById('privacy-modal').classList.add('hidden');
-    }
-
-    document.addEventListener('click', (e) => {
-      const wrapper = document.getElementById('lang-menu-wrapper');
-      if (wrapper && !wrapper.contains(e.target)) {
-        document.getElementById('lang-dropdown').classList.add('hidden');
-      }
-    });
-
-    async function handleSubscribe(e) {
-      e.preventDefault();
-      const t = translations[currentLang];
-      const emailInput = document.getElementById('email-input');
-      const submitBtn = document.getElementById('submit-btn');
-      const errorBox = document.getElementById('waitlist-error');
-      const email = emailInput.value.trim();
-
-      errorBox.classList.add('hidden');
-
-      if (!email || !email.includes('@')) {
-        errorBox.textContent = t.err_invalid;
-        errorBox.classList.remove('hidden');
-        return;
-      }
-
-      submitBtn.disabled = true;
-      submitBtn.style.opacity = '0.7';
-
-      try {
-        const response = await fetch('/api/subscribe', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, lang: currentLang })
-        });
-
-        const result = await response.json();
-        if (response.ok && result.ok) {
-          document.getElementById('waitlist-form').classList.add('hidden');
-          document.getElementById('privacy-hint').classList.add('hidden');
-          document.getElementById('waitlist-success').classList.remove('hidden');
-        } else {
-          throw new Error(result.error || 'Failed');
-        }
-      } catch (err) {
-        errorBox.textContent = t.err_server;
-        errorBox.classList.remove('hidden');
-        submitBtn.disabled = false;
-        submitBtn.style.opacity = '1';
-      }
-    }
-  </script>
+  <p class="es" lang="es">Este dominio está disponible. Para consultas, escriba a <strong>sales@tamayo.com</strong>.</p>
+</main>
+<footer>© tamayo.com · <a href="https://games.tamayo.com">games.tamayo.com</a></footer>
 </body>
 </html>
